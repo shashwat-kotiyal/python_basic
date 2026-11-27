@@ -1,0 +1,22 @@
+Why , What , how ?
+
+configration managment tool.
+
+sudo apt-get update
+sudo apt-get install docker.io
+
+reduce the time to Market by faster configrations
+We need to have a scalable approch to manage multiple servers
+push based mechanism agentless
+
+
+Which playbook keyword is used to continue running the playbook even when a particular task has failed.
+ignore_errors: true
+
+- name: Run a command
+  ansible.builtin.command: /bin/false
+  ignore_errors: true
+
+- name: Next task
+  ansible.builtin.debug:
+    msg: "Previous task fail hua, phir bhi main run hoga"

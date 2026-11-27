@@ -1,0 +1,37 @@
+                     AI APPLICATION
+
+                         User
+                           |
+                           v
+                      LangChain
+               --------------------
+               |        |         |
+              LLM     Tools      RAG
+               |        |         |
+               ---------+---------
+                         |
+                         v
+                     LangGraph
+              ---------------------
+              |         |         |
+            State     Nodes      Edges
+              |         |         |
+              ---------------------
+                         |
+                         v
+                    Workflow
+                         |
+                -----------------
+                |       |       |
+              Retry   Loop    Approval
+                |       |       |
+                -----------------
+                         |
+                         v
+                      Result
+
+
+LLM       = Container/Application
+LangChain = SDK + integrations + services
+LangGraph = Kubernetes workflow/controller/orchestrator
+LangSmith = Observability/debugging

@@ -1,0 +1,143 @@
+
+1. top -H
+
+top - 07:48:28 up 6 min,  1 user,  load average: 0.00, 0.01, 0.00
+Threads: 157 total,   1 running, 156 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :    909.5 total,    343.4 free,    311.0 used,    365.4 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.    598.4 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND                                                                                                             
+      1 root      20   0   22524  13744   9572 S   0.0   1.5   0:01.49 systemd                                                                                                             
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd                                                                                                            
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release                                                                                              
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_gp                                                                                                    
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-sync_wq                                                                                                   
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-kvfree_rcu_reclaim                                                                                        
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_flushwq                                                                                              
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns                                                                                                     
+     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-kblockd                                                                                                
+     12 root      20   0       0      0      0 I   0.0   0.0   0:00.07 kworker/u8:0-events_unbound                                                                                         
+     13 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_percpu_wq                                                                                              
+     14 root      20   0       0      0      0 S   0.0   0.0   0:00.00 ksoftirqd/0                                                                                                         
+     15 root       0 -20       0      0      0 S   0.0   0.0   0:00.34 pr/ttyS0                                                                                                            
+     16 root      20   0       0      0      0 I   0.0   0.0   0:00.03 rcu_sched                                                                                                           
+     17 root      20   0       0      0      0 S   0.0   0.0   0:00.00 rcu_exp_par_gp_kthread_worker/0                                                                                     
+     18 root      20   0       0      0      0 S   0.0   0.0   0:00.00 rcu_exp_gp_kthread_worker                                                                                           
+     19 root      rt   0       0      0      0 S   0.0   0.0   0:00.00 migration/0                                                                                                         
+     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kprobe-optimizer                                                                                                    
+     21 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0                                                                                                       
+     22 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0                                                                                                             
+     23 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1                                                                                                             
+     24 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/1   
+
+
+
+apt install iotop
+
+iotop -o
+
+
+2. ps aux --sort=-%cpu
+
+root@ip-172-31-6-150:~# ps aux --sort=-%cpu
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.5  1.4  22524 13740 ?        Ss   07:41   0:01 /sbin/init
+root        1013  0.3  2.2 1759344 21344 ?       Ssl  07:41   0:00 /snap/amazon-ssm-agent/13349/amazon-ssm-agent
+root         666  0.1  4.6 2001620 43092 ?       Ssl  07:41   0:00 /usr/lib/snapd/snapd
+root         197  0.1  0.9  29240  8496 ?        Ss   07:41   0:00 /usr/lib/systemd/systemd-udevd
+root          15  0.1  0.0      0     0 ?        S<   07:41   0:00 [pr/ttyS0]
+root         125  0.0  1.5  42252 14312 ?        S<s  07:41   0:00 /usr/lib/systemd/systemd-journald
+systemd+     328  0.0  1.3  21484 12880 ?        Ss   07:41   0:00 /usr/lib/systemd/systemd-resolved
+
+3. 
+root@ip-172-31-6-150:~# vmstat 1
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 2  0      0 351568  22552 351660    0    0   520   823  147    0  1  1 98  0  0  0
+ 0  0      0 351568  22552 351700    0    0     0     0   55   52  0  0 100  0  0  0
+ 0  0      0 351568  22552 351700    0    0     0     0   49   39  0  0 100  0  0  0
+ 0  0      0 351568  22552 351700    0    0     0     0   63   58  0  0 100  0  0  0
+ 0  0      0 351568  22552 351700    0    0     0     0   50   45  0  0 100  0  0  0
+ 0  0      0 351568  22552 351700    0    0     0    12   93  106  0  0 100  0  0  0
+ 0  0      0 351568  22552 351700    0    0     0     0   59   46  0  0 100  0  0  0
+ 0  0      0 351568  22552 351700    0    0     0     0   73   63  0  0 100  0  0  0
+
+root@ip-172-31-6-150:~# vmstat 1 5
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 2  0      0 348408  23212 355840    0    0   128   208   70    0  0  0 99  0  0  0
+ 0  0      0 348408  23212 355840    0    0     0     0   56   48  0  0 100  0  0  0
+ 0  0      0 348408  23212 355840    0    0     0     0   63   54  0  0 100  0  0  0
+ 0  0      0 348408  23212 355840    0    0     0     0   45   42  0  0 100  0  0  0
+ 0  0      0 348408  23212 355840    0    0     0     0   54   47  0  0 100  0  0  0
+root@ip-172-31-6-150:~# 
+
+4. 
+root@ip-172-31-6-150:~# iostat -xz 1
+Linux 7.0.0-1014-aws (ip-172-31-6-150)  11/04/26        _x86_64_        (2 CPU)
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           1.33    0.00    0.49    0.19    0.05   97.94
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+loop0            0.25      7.12     0.00   0.00    0.45    28.48    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.01
+loop1            0.09      0.77     0.00   0.00    0.46     8.89    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00
+loop2            0.09      1.91     0.00   0.00    0.82    20.50    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.01
+loop3            0.02      0.02     0.00   0.00    0.55     1.27    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00
+nvme0n1         11.98    457.35     3.85  24.31    0.71    38.18    4.82    739.50     6.03  55.56    2.26   153.41    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.02   0.69
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.00    0.00    0.00    0.00    0.00  100.00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.00    0.00    0.00    0.00    0.00  100.00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+
+
+5.
+root@ip-172-31-6-150:~# free -h
+               total        used        free      shared  buff/cache   available
+Mem:           909Mi       310Mi       343Mi       2.7Mi       365Mi       598Mi
+Swap:             0B          0B          0B
+root@ip-172-31-6-150:~# 
+
+6. 
+root@ip-172-31-6-150:~# ss -tulpn
+Netid        State         Recv-Q        Send-Q                   Local Address:Port               Peer Address:Port       Process                                                         
+udp          UNCONN        0             0                            127.0.0.1:323                     0.0.0.0:*           users:(("chronyd",pid=791,fd=5))                               
+udp          UNCONN        0             0                           127.0.0.54:53                      0.0.0.0:*           users:(("systemd-resolve",pid=328,fd=16))                      
+udp          UNCONN        0             0                        127.0.0.53%lo:53                      0.0.0.0:*           users:(("systemd-resolve",pid=328,fd=14))                      
+udp          UNCONN        0             0                    172.31.6.150%ens5:68                      0.0.0.0:*           users:(("systemd-network",pid=523,fd=21))                      
+udp          UNCONN        0             0                                [::1]:323                        [::]:*           users:(("chronyd",pid=791,fd=6))                               
+tcp          LISTEN        0             4096                     127.0.0.53%lo:53                      0.0.0.0:*           users:(("systemd-resolve",pid=328,fd=15))                      
+tcp          LISTEN        0             4096                        127.0.0.54:53                      0.0.0.0:*           users:(("systemd-resolve",pid=328,fd=17))                      
+tcp          LISTEN        0             4096                           0.0.0.0:22                      0.0.0.0:*           users:(("sshd",pid=1087,fd=3),("systemd",pid=1,fd=216))        
+tcp          LISTEN        0             4096                              [::]:22                         [::]:*           users:(("sshd",pid=1087,fd=4),("systemd",pid=1,fd=217))        
+root@ip-172-31-6-150:~# 
+root@ip-172-31-6-150:~# 
+
+7. 
+root@ip-172-31-6-150:~# strace -p 1087
+strace: Process 1087 attached
+ppoll([{fd=3, events=POLLIN}, {fd=4, events=POLLIN}], 2, NULL, [], 8
+
+
+
+8. 
+root@ip-172-31-6-150:~# uptime
+nproc
+ 08:19:39 up 38 min,  1 user,  load average: 0.00, 0.00, 0.00
+2
+root@ip-172-31-6-150:~# nproc
+2
+
+Can you walk me through your background and the projects you've worked on?
+What challenges did you face?
+What conflicts did you have to work through?
+What was the scale of your impact?

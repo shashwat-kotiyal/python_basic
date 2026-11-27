@@ -31,3 +31,5 @@ Make a new dictionary with certain keys removed
 
 dic3 = {key: dic1[key] for key in dic1.keys() - {"z", "w"}}
 print(dic3)
+
+dic3 = {k: v for k, v in dic1.items() if k not in ("b", "d")}

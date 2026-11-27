@@ -1,0 +1,29 @@
+sudo apt-get update && sudo apt install docker.io -y
+
+FROM ubantu
+MAINTAINER shashwatkotiyal@outlook.com
+RUN apt-get update
+RUN apt-get install nginx -y
+CMD ["echo", "Image created"]
+
+docker build -t shashwatimage .
+
+docker immages
+
+docker run -it ubuntu
+docker pushes
+
+
+container to immage?
+docker commit <commitid> imagename
+
+how to put immage in s3?
+docker save <image name> > myname.tar
+
+cp s3 bucketname man 
+
+form tar to image:
+docker load <.tar> < <imagename>
+
+docker inspect
+docker logs

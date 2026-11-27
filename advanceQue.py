@@ -1,6 +1,19 @@
 import re
 
 
+# Regex	        Meaning	                        Behavior
+# .         	Any single character	        Ek character
+# *             Zero or more times
+# .+            One or more charactor
+# .*	        Zero or more characters	        Greedy — maximum possible
+# .*?	        Zero or more characters	        Lazy — minimum possible
+# .+?	        One or more characters	        Lazy — minimum 1
+# (?=abc)	    Positive Lookahead	            Aage abc hona chahiye
+# (?!abc)	    Negative Lookahead	            Aage abc nahi hona chahiye
+# (?<=abc)	    Positive Lookbehind	            Peeche abc hona chahiye
+# (?<!abc)	    Negative Lookbehind	            Peeche abc nahi hona chahiye
+
+
 def stringMultipy():
     s = "alpha2gamma10beta0"
     pat = re.compile(r"([a-zA-Z]+)(\d+)")  # \w any word characchter (a-z,A-Z,0-9,_)

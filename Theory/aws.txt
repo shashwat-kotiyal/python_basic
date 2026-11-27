@@ -1,0 +1,853 @@
+AWS Billing Dashboard
+
+https://us-east-1.console.aws.amazon.com/billing/home?region=us-east-1#/
+
+View Your Current AWS bill
+
+https://us-east-1.console.aws.amazon.com/billing/home?region=us-east-1#/bills
+
+FREE Tier Utilization
+
+https://us-east-1.console.aws.amazon.com/billing/home?region=us-east-1#/freetier
+
+https://gitdiagram.com/clouddevopshub/image-resizing-project-on-aws
+
+/mindmap
+/sketchnotes
+/flashcards
+/edutionalcomics
+
+yoodli
+huru
+final round AI
+interview by AI
+
+sudo dnf update -y
+sudo dnf install nginx -y
+
+sudo curl https://52.8.5.6/
+
+A few sections to start with:
+1. Linux
+   Processes, permissions, troubleshooting and system administration.
+https://lnkd.in/dZFgRuQ6
+2. Kubernetes
+   Workloads, cluster concepts and troubleshooting questions.
+https://lnkd.in/dK75hF7i
+3. Terraform
+   Infrastructure as code and provisioning concepts.
+https://lnkd.in/di9sDH5Y
+4. AWS
+   Cloud services and practical exercises.
+https://lnkd.in/dfp-eAgg
+5. CI/CD
+   Build, test and deployment workflows.
+https://lnkd.in/d7YntDGv
+6. Observability
+   Understanding what your systems are doing.
+https://lnkd.in/dEtW7d4U
+
+My suggestion: pick one topic, answer without checking the solution, then explain your reasoning out loud.
+
+The material is free to read. Some cloud exercises can cost money, so check before running them.
+
+🌟 Repo: https://lnkd.in/eEKtBzDK
+
+Learning AI Engineering Instead:
+🌟 Check out this Repo: https://lnkd.in/d3BeWpy7
+
+========================
+AWS Networking Basics: Subnets
+
+AWS Region
+   │
+   └── VPC = Tumhara private network
+        │
+        ├── Public Subnet
+        │     ├── ALB
+        │     └── Bastion / public-facing resources
+        │
+        └── Private Subnet
+              ├── Application servers
+              └── Database
+
+Subnet apne aap public ya private nahi hota. Route table decide karta hai.
+Destination      Target
+10.0.0.0/16      local
+0.0.0.0/0        igw-xxxx
+
+
+A public subnet has a route to an Internet Gateway.
+For an EC2 instance itself to communicate directly with
+ the internet over IPv4, it also needs a public IPv4/EIP
+  and appropriate Security Group/NACL rules.
+
+Public Subnet
+     │
+     │ Route Table
+     ▼
+0.0.0.0/0
+     │
+     ▼
+Internet Gateway
+     │
+     ▼
+Internet
+
+
+Private EC2
+    │
+    ▼
+Private Subnet
+    │
+    ▼
+Route Table
+    │
+    ▼
+NAT Gateway
+    │
+    ▼
+Internet Gateway
+    │
+    ▼
+Internet
+
+
+production architecture
+                    INTERNET
+                       │
+                       ▼
+                Internet Gateway
+                       │
+                       ▼
+                ┌─────────────┐
+                │     ALB     │
+                └──────┬──────┘
+                       │
+             Public Subnets
+                       │
+             ┌─────────┴─────────┐
+             ▼                   ▼
+        App Server          App Server
+        Private Subnet      Private Subnet
+             │                   │
+             └─────────┬─────────┘
+                       ▼
+                  RDS Database
+                 Private Subnet
+
+
+                 VPC 10.0.0.0/16
+
+        AZ-A                         AZ-B
+
+ Public Subnet A               Public Subnet B
+      ALB                           ALB
+       │                             │
+       ▼                             ▼
+
+ Private App A                 Private App B
+      EC2                           EC2
+       │                             │
+       └────────────┬────────────────┘
+                    ▼
+                 RDS Multi-AZ
+
+
+2: "How to Automatically Block Suspicious Traffic in AWS"? 
+mein hum WAF, Shield,
+Security Groups, NACL, CloudFront aur automated blocking 
+ko ek real attack scenario se connect karenge.
+
+ Internet
+   │
+   ▼
+AWS WAF & sheild
+AWS WAF — Web Application Firewall
+Shield     = dedicated DDoS protection service
+HTTP/Application attacks
+Block SQL Injection
+Block malicious HTTP request
+Rate-limit abusive clients
+WAF    → L7 HTTP/HTTPS protection
+   │
+   ▼
+ALB
+   │
+   ▼
+Subnet
+[NACL]
+stateless
+allow/deny
+   ↓
+Security Group
+statefull
+normally allow rules
+Port/IP level control
+eg:
+Allow TCP 443 from ALB
+Allow TCP 22 from admin IP
+Security Group → L3/L4-ish network access control
+   │
+   ▼
+EC2
+
+CloudFront = CDN + distributed edge network
+Shield     = dedicated DDoS protection service
+WAF        = malicious HTTP request filtering
+
+
+
+
+
+
+
+User/Attacker
+      │
+      ▼
+ CloudFront / ALB
+      │
+      ▼
+     WAF
+      │
+      ▼
+ Application
+      │
+      ▼
+     Logs
+      │
+      ▼
+CloudWatch / Detection
+      │
+      ▼
+    Lambda
+      │
+      ▼
+Update WAF IP Set
+      │
+      ▼
+Block malicious IP
+
+
+
+
+3/10 — How AWS Signed URLs Work Internally??
+Maan lo S3 bucket mein private resume/report hai:
+Bucket private hai, jo good security practice hai.
+Ab application ke user ko ye file sirf 10 minutes ke liye download karne deni hai.
+
+Private S3
+   +
+Pre-Signed URL
+User
+ │
+ │ 1. "Mujhe report.pdf chahiye"
+ ▼
+Backend API
+ │
+ │ 2. User authorized?
+ │
+ │ Yes
+ ▼
+AWS SDK
+ │
+ │ 3. Generate Pre-Signed URL
+ ▼
+User receives URL
+ │
+ │ 4. GET signed URL
+ ▼
+S3
+ │
+ │ 5. Signature + expiry verify
+ ▼
+report.pdf
+
+https://mybucket.s3.amazonaws.com/report.pdf
+        ?
+        X-Amz-Algorithm=...
+        &X-Amz-Credential=...
+        &X-Amz-Date=...
+        &X-Amz-Expires=600
+        &X-Amz-Signature=abc123...
+
+Request information
+       +
+Credential scope
+       +
+Timestamp / expiry
+       +
+Cryptographic signing
+       ↓
+    Signature
+
+
+Next #4 → AWS Security Group vs NACL (Network acess control list)?
+Internet
+   │
+   ▼
+┌───────────────────────────┐
+│         SUBNET            │
+│                           │
+│   NACL                    │  ← Subnet ka security guard
+│    │                      │
+│    ▼                      │
+│   Security Group          │  ← Resource ka security guard
+│    │                      │
+│    ▼                      │
+│   EC2                     │
+└───────────────────────────┘
+
+
+NACL stateless hai 
+isliye dono directions ke rules batane padte hain.
+
+SG stateful hai isliye 
+established connection ka return traffic automatically allowed hota hai.
+
+Lekin AWS ne NACL ko stateless banaya hi kyun?
+Because NACL ka role subnet boundary par simple, fast packet filtering provide karna hai.
+
+Packet आया
+   ↓
+Source IP?
+Destination?
+Protocol?
+Port?
+   ↓
+Rule match
+   ↓
+ALLOW / DENY
+
+
+STATEFUL FIREWALL
+"Ye packet kis existing connection ka part hai?"
+                 ↑
+                 SG
+
+
+STATELESS ACL
+"Sirf current packet ko rules se match karo."
+                 ↑
+                NACL
+
+
+NACL rule order bhi important hai
+NACL rules numbered hote hain:
+NACL evaluates rules 
+starting with the lowest numbered rule
+and stops at the first matching rule;
+therefore a specific deny must be evaluated
+before a broader allow 
+if you want that exception blocked.
+
+| Rule # | Source | Port | Action |
+|---:|---|---:|---|
+| 10 | `10.0.0.0/8` | 22 | ALLOW |
+| 20 | `203.0.113.10/32` | ALL | DENY |
+| 50 | `0.0.0.0/0` | 443 | ALLOW |
+| 100 | `0.0.0.0/0` | 80 | ALLOW |
+| 250 | `172.16.0.0/16` | ALL | ALLOW |
+| `*` | Everything else | ALL | DENY |
+
+
+Security Group kya hai?
+Security Group (SG) EC2/ENI jaise resources
+ ke network interface level par traffic control
+  karta hai.
+
+
+  EC2 Web Server
+
+Security Group:
+
+Inbound:
+TCP 443    from 0.0.0.0/0       ALLOW
+TCP 22     from 10.0.0.0/8      ALLOW
+Security Group mein normal rules ALLOW rules hote hain. Explicit DENY rule nahi hota.
+
+
+
+5/10 — Route 53 DNS Resolution Flow
+Image ka next question hai: “Route 53 DNS Resolution Flow.”
+
+
+1. Browser/local cache check: Browser/OS pehle dekhega ki answer already cache mein hai ya nahi. Agar cached hai, full DNS journey ki zarurat nahi.
+2. Recursive DNS Resolver: Cache miss hua to query recursive resolver ke paas jaati hai. Resolver tumhari taraf se DNS hierarchy ko query karta hai.
+3. Root DNS: Resolver root se poochta hai:
+4. TLD = Top Level Domain: .com server domain ke authoritative nameservers ki taraf point karta hai.
+5. Authoritative DNS: Agar domain DNS Route 53 host kar raha hai, resolver Route 53 authoritative nameserver se poochta hai.
+Browser
+   │
+   │ www.myapp.com ka IP?
+   ▼
+DNS Resolver
+   │
+   ▼
+Root DNS Server
+   │
+   ▼
+.com TLD Server
+   │
+   ▼
+Route 53
+Authoritative DNS
+   │
+   ▼
+ALB / CloudFront / IP
+
+Route 53 naam mein “53” kyun?
+DNS traditionally port 53 use karta hai — UDP 53 commonly, aur TCP 53 bhi required/use hota hai in various situations.
+
+
+6/10 — How to Give Cross-Account Access in AWS?
+
+Account B ka Access Key + Secret Key
+             ↓
+Account A/Jenkins mein store
+
+IAM Role + STS AssumeRole
+STS kya karta hai?
+STS = AWS Security Token Service
+
+AWS Account A                         AWS Account B
+(Dev)                                 (Production)
+
+Jenkins / IAM Role
+       │
+       │  AssumeRole
+       ├─────────────────────────────► IAM Role
+       │                              ProdDeployRole
+       │                                  │
+       │                                  ▼
+       │                              S3 / ECR / EKS
+       │
+       ◄─────────────────────────────
+           Temporary credentials
+
+Cross-account access
+
+Account A
+   │
+   │ AssumeRole
+   ▼
+  STS
+   │
+   │ temporary credentials
+   ▼
+Role in Account B
+   │
+   ▼
+Target Resource
+
+Golden rule: Trust policy = WHO can become this role. 
+Permission policy = WHAT this role can do after becoming it.
+
+
+
+#7. AWS IAM Role vs IAM Policy — Role, Policy, User, ????
+AssumeRole aur Service Role ko ek single mental model mein connect karenge.
+
+Policy = permissions ka document. 
+Role = identity jisko temporarily assume kiya ja sakta hai.
+
+IAM
+ │
+ ├── User ─────── Human / long-term identity
+ │
+ ├── Role ─────── Assumable identity
+ │
+ └── Policy ───── Permission rules
+
+
+Policy kya hai?
+Policy basically rules ka JSON document hai jo batata hai:
+Kya action, kis resource par allowed/denied hai? 
+
+
+{
+  "Effect": "Allow",
+  "Action": "s3:GetObject",
+  "Resource": "arn:aws:s3:::my-bucket/*"   #my-bucket ke objects
+}
+
+
+              IAM ROLE
+             /        \
+            /          \
+   Trust Policy       Permission Policy
+       │                    │
+       ▼                    ▼
+ WHO can assume?       WHAT can it do?
+
+
+ROles and policy
+ WHO AM I?                WHAT CAN I DO?
+    │                           │
+    ▼                           ▼
+IAM User / Role             IAM Policy
+
+Role:
+WHO can become me? → Trust Policy
+What can I do?     → Permission Policy
+
+
+8/10 — How AWS Auto Scaling Works
+                   Users
+                     │
+                     ▼
+                    ALB
+                     │
+          ┌──────────┼──────────┐
+          ▼          ▼          ▼
+        EC2-1      EC2-2      EC2-3
+          └──────────┬──────────┘
+                     │
+                     ▼
+              Auto Scaling Group
+                     ▲
+                     │
+               Scaling Policy
+                     ▲
+                     │
+              CloudWatch Metric
+
+ASG = Auto Scaling Group.
+ASG ko tum basically bolte ho:
+Minimum = 2   #"2 se kam instances mat hone dena"
+Desired = 2   #"Abhi ideally 2 chahiye"
+Maximum = 10  #"10 se zyada mat banana"
+
+Naya EC2 kaise pata chalega ki banana kya hai?
+launch templete: EC2 ka blueprint
+Launch Template
+     │
+     ├── AMI
+     ├── Instance type
+     ├── Security Group
+     ├── IAM Role
+     ├── Storage
+     └── User Data
+
+: Explain how AWS Auto Scaling works.
+An Auto Scaling Group maintains a desired number of EC2 instances
+between configured minimum and maximum capacities.
+A launch template defines how new instances should be created.
+Scaling policies can use CloudWatch metrics such as CPU utilization
+or ALB request count to scale out when demand increases
+and scale in when demand decreases.
+The instances can be distributed across multiple Availability Zones
+and registered with an ALB target group.
+
+
+9/10 — AWS Load Balancer Types: ALB vs NLB vs GWLB??
+
+                    AWS Load Balancers
+                           │
+          ┌────────────────┼────────────────┐
+          ▼                ▼                ▼
+         ALB              NLB              GWLB
+    Application       Network         Gateway
+    Load Balancer     Load Balancer   Load Balancer
+
+       L7                L4          Network appliances
+    HTTP/HTTPS          TCP/UDP       Firewalls/IDS/IPS
+
+ALB — Application Load Balancer
+ALB Layer 7, yani application/HTTP level ko samajhta ha
+"URL/path/host kya hai?"
+
+NLB mainly Layer 4 par operate karta hai.
+IP
+Protocol
+Port
+Connection
+"IP + port/protocol/connection kya hai?"
+
+NLB useful hai jab tumhe very high performance, low latency,
+TCP/UDP/TLS workloads, ya static IP-related capabilities chahiye.
+
+GWLB — Gateway Load Balancer
+Ye normal web application traffic distribute karne ke primary use case ke liye nahi hai.
+Iska major purpose network/security 
+appliances ko transparently scale karna ha
+Third-party firewall
+IDS/IPS
+Deep packet inspection
+Network virtual appliances
+
+                    Internet
+                       │
+                       ▼
+              Security Appliances
+                 via GWLB
+                       │
+              ┌────────┴────────┐
+              │                 │
+          Web traffic       TCP service
+              │                 │
+             ALB               NLB
+              │                 │
+         ┌────┴────┐       ┌────┴────┐
+         ▼         ▼       ▼         ▼
+       Web-1     Web-2   Server-1  Server-2
+
+
+ALB operates at Layer 7 and is ideal for HTTP/HTTPS applications 
+where I need host- or path-based routing.
+NLB operates at Layer 4 and is preferred for high-performance 
+TCP/UDP/TLS workloads and static-IP-related requirements.
+
+Interview mein agar bas “ALB vs NLB?” pooche, short answer:
+ALB operates at Layer 7 and is ideal for HTTP/HTTPS applications where I need host- or path-based routing. NLB operates at Layer 4 and is preferred for high-performance TCP/UDP/TLS workloads and static-IP-related requirements.
+
+
+#10 → How AWS Lambda Works Behind the Scenes — request aayi → execution environment → cold start/warm start → concurrency → scaling. Ye serverless + DevOps interview ke liye important hai
+AWS Lambda = Serverless compute service.
+Serverless ka matlab server exist nahi karta nahi hai. 😄
+Meaning:
+Server ko provision, patch, scale aur manage AWS karta hai;
+tum mainly function/code aur configuration manage karte ho.
+
+              ┌── API Gateway
+              │
+              ├── S3
+              │
+              ├── EventBridge
+              │
+              ├── SQS
+              │
+              └── other event sources
+                     │
+                     ▼
+                   Lambda
+                     │
+                     ▼
+                  Your Code
+
+Cold start:
+Agar function ke liye ready execution environment available nahi hai,
+AWS execution environment prepare karta hai:
+Request
+   ↓
+Lambda Service
+   ↓
+Create/prepare execution environment
+   ↓
+Initialize runtime
+   ↓
+Load your code
+   ↓
+Run initialization
+   ↓
+Invoke handler
+   ↓
+Response
+
+
+Warm start
+Request
+ ↓
+Existing execution environment available
+ ↓
+Handler runs
+ ↓
+Response
+
+
+
+===
+EC2 ASG
+
+Metric
+↓
+Scaling policy
+↓
+Launch EC2
+↓
+Application ready
+
+vs Lambda
+Lambda
+
+Events
+ ↓
+Lambda service
+ ↓
+Execution environments scale
+ ↓
+Functions execute
+
+Concurrency kya hai?
+ Kitne Lambda invocations ek time par simultaneously running hain.
+
+ Reserved vs Provisioned Concurrency?
+ Reserved concurrency
+→ "Kitni concurrency allocate/limit karni hai?"
+
+Provisioned concurrency
+→ "Kitne initialized environments ready rakhne hain?"
+
+
+Q: How does AWS Lambda work?
+AWS Lambda is a serverless compute service that runs code
+in response to events without requiring me to manage servers.
+When a function is invoked,Lambda uses an execution environment
+containing the runtime and function code.
+If a suitable environment isn't already available,
+initialization can introduce a cold start.
+Existing environments may be reused for subsequent invocations.
+Lambda automatically manages execution capacity and concurrency
+within configured and service limits.
+             EVENT
+               │
+       ┌───────┼────────┐
+       │       │        │
+      S3      API      SQS
+       │       │        │
+       └───────┼────────┘
+               ▼
+          AWS Lambda
+               │
+        Execution Environment
+               │
+           Your Code
+               │
+               ▼
+        S3 / DB / API etc.
+
+
+=========================
+DevOps Engineer Interview at Tesla ⚡
+
+Round 1: Systems Reliability, Edge Compute & Observability at Tesla Scale
+1. A Tesla service depends on Kafka + Redis. Both look healthy but requests are intermittently failing. What’s your debug path before escalating to app teams?
+2. Walk me through how you’d design a secure CI/CD pipeline that pushes code to both cloud and on-prem edge environments.
+3. How would you debug a pod stuck in “ContainerCreating” during deployment? What are your next 3 CLI commands?
+4. You see a gradual increase in latency across an NGINX ingress, but CPU/memory are stable. What’s your next move?
+
+Round 2: Incident Simulation, RCA & Energy Grid Fire Drills
+1. A new firmware build pipeline starts failing during artifact uploads. S3 shows no error, Jenkins logs are incomplete. Where do you start?
+2. You deployed a Cilium update, and suddenly inter-pod communication breaks for one namespace. What’s your triage approach to confirm root cause?
+3. 30% of Tesla Superchargers in Europe report “backend unavailable”, but cloud dashboards show all green. How would you isolate whether it’s DNS, TLS, or routing drift?
+
+Round 3: Leadership, Reliability Culture & Innovation DNA
+1. Tesla infra spans manufacturing, energy, and vehicle telemetry, how would you define SLOs that make sense across such different systems?
+2. When engineers ship daily, how do you enforce release confidence without slowing down innovation?
+3. You’re tasked with introducing chaos testing for edge clusters, how do you scope risk boundaries?
+4. What’s your approach to mentoring DevOps engineers to think systemically, not syntactically?
+
+💡 TL;DR:
+If you’ve never:
+1. Debugged inter-pod CNI failures after a config change
+2. Defined real SLOs beyond “CPU < 80%”
+Then Tesla interviews won’t just test your tools, they’ll test your judgment under chaos.
+
+🚨 One interview can change your career. If you don't want to discover your production gaps during a Tesla interview, discover them before.
+We're accepting applications for engineers who want to train on real production incidents, outage simulations, AI infrastructure, and senior-level interview scenarios.
+
+🔥 Fill out the form below, our team will personally reach out and guide you through the next steps. Early applications get priority. Once the cohort is full, registrations will close.
+
+
+
+https://d1.awsstatic.com/whitepapers/aws-overview.pdf
+
+DC-> switch -> DR  within define root
+DR: exact replica of primary system , pri dowm , sec running
+
+drill(3month, yearly) :yearly once in fincaial sector 
+recovery time objective
+recovery point objective
+==================================
+🟢 Areas where I met the expected competency:
+Security – 26%
+Deployment – 24%
+
+Looking back at the DVA-C02 scope, these four sections cover a much broader AWS developer skill set than simply knowing how to deploy an application. AWS's official in-scope list includes services across compute, containers, databases, application integration, developer tools, security, monitoring, networking and storage. 
+
+1. Development with AWS Services – 32%
+(Lambda, EC2, ECS, ECR, RDS, DynamoDB, S3, API Gateway, SQS, SNS)
+
+2. Security – 26%
+(IAM, Cognito, KMS, Secrets Manager)
+
+3. Deployment – 24%
+(CodeBuild, CodeDeploy, CodePipeline, CloudFormation)
+
+4. Troubleshooting & Optimization – 18%
+(CloudWatch, CloudWatch Logs, X-Ray, CloudTrail)
+
+These are only some of the important services within the official DVA-C02 scope.
+
+The biggest takeaway for me was simple:
+
+Having hands-on AWS experience and being prepared for an AWS certification exam are two different things.
+
+I didn't clear this attempt. That's the truth. But the result gave me a very clear picture of where I need to improve.
+
+23 points short. Clear target. Back to learning. 🎯
+If you've taken the DVA-C02, what helped you most with the Developer-focused areas?
+
+
+
+aws s3:
+
+INtelligent- Tiering
+Standrad -IA
+One
+
+
+
+
+======================================================================
+
+Enterprise Office
+      |
+   MPLS VRF
+      |
+ AWS Site-to-Site VPN
+      |
+ AWS Transit Gateway
+      |
+ AWS VPC
+      |
+ EKS Cluster
+      |
+ +----------------------+
+ | Namespace: ran       |
+ |   gNB control app    |
+ |                      |
+ | Namespace: core      |
+ |   Network APIs       |
+ |                      |
+ | Namespace: monitoring|
+ |   Prometheus         |
+ +----------------------+
+
+
+ Yahan har technology ki responsibility alag hai:
+- MPLS VRF customer traffic ko provider routing level par isolate karta hai.
+- AWS VPC cloud network boundary provide karta hai.
+- Transit Gateway attached VPCs/VPNs ke beech routing control karta hai.
+- Kubernetes Namespace applications/resources organize karta hai.
+- NetworkPolicy pod-to-pod communication restrict kar sakti hai, agar CNI support karta ho.
+
+
+VPC-A: 10.0.0.0/16
+          |
+          |
+     Transit Gateway
+          |
+          |
+VPC-B: 10.1.0.0/16
+
+
+Ismein hum step by step configure karenge:
+1. TGW attachments
+2. VPC route tables
+3. TGW route-table association aur propagation
+4. Security Groups aur NACLs
+5. curl, traceroute, VPC Flow Logs aur Reachability Analyzer se troubleshooting
+
+Production-level takeaway
+Ek successful VPC-to-VPC connection ke liye 5 cheezein simultaneously correct honi chahiye: forward route, return route, Transit Gateway forwarding, security permissions aur running application.
