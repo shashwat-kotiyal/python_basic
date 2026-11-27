@@ -1,0 +1,399 @@
+
+
+
+Htttp semantics:
+
+1. Intended Effect — Request se kya change hona chahiye?                GET data read kare
+2. Safe — Request se server ka data modify hona chahiye ya nahi?        GET safe
+3. Idempotent — Same request repeat karne par kya hoga?                 PUT, DELETE
+4. Response Semantics — Server ne kya result diya?                      200, 404, 503
+5. Caching aur Validation — Data dobara download karna zaroori hai?     Cache-Control
+6. Validation                                                           ETag, 304
+
+HTTP Semantics = Request ka meaning + Server ka expected behavior + Retry ka effect + Response ka meaning + Cache ke rules.
+
+
+
+
+Q2. POST /payments ka response timeout ho gaya. Tumhe pata nahi payment complete hui ya nahi. Kya tum immediately same POST request retry karoge? Kyun?
+Pehle payment status verify karenge using transaction/order ID, agar API status lookup support karti hai.
+- SUCCESS → Retry nahi karna.
+- PENDING → Wait/reconcile according to payment API rules.
+- FAILED → API contract ke according retry decision lena.
+- UNKNOWN → Reconciliation ya provider guidance follow karna.
+
+Agar payment API Idempotency-Key support karti hai, toh retry karte waqt same key reuse kar sakte hain.
+
+Q2. Tumne ek DELETE /users/101 request bheji.
+First response: 204 No Content
+Second response: 404 Not Found
+Kya DELETE idempotent hai, jab dono requests ke status codes different hain? Aur kyu
+Conclusion: Status codes different hain, lekin intended final state same hai — user absent hai. Isliye DELETE idempotent hai.
+
+
+
+pagination?
+Pagination ka matlab hai large amount of data ko chhote-chhote pages mein divide karke return karna.
+
+2. Pagination ke important terms
+Term	                Meaning
+Page	                Kaunsa page fetch karna hai
+Limit / Page Size	    Ek response mein kitne records
+Offset	                Kitne records skip karne hain
+Total Count	            Total available records
+Cursor	                Next batch fetch karne ke liye position token
+Has Next	            Kya aur records available hain?
+
+3. Pagination ke 3 common types
+A. Page-based pagination        GET /users?page=2&limit=10
+B. Offset-based pagination      GET /users?offset=20&limit=10
+C. Cursor-based pagination      GET /users?limit=10&cursor=abc123
+
+
+Interview takeaway: Pagination sirf records divide karna nahi hai. Tumhe 
+correct ordering, 
+no duplicate/missing data, 
+boundary conditions, 
+performance aur 
+concurrent updates bhi test karne chahiye.
+
+
+Test Scenario	        Expected Behavior
+page=1&limit=10	        First 10 records
+page=2&limit=10	        Next 10 records, no duplicates
+Last page	            Remaining records only
+Page beyond total	    Empty result or documented behavior
+limit=0	                API contract ke according validation/default
+limit=-1	            Reject or documented behavior
+Very large limit	    Maximum limit enforce hona chahiye
+Sorting + pagination	Consistent deterministic ordering
+Records added during pagination	     Missing/duplicate records investigate karo
+
+
+
+
+Auth flow:
+
+Auth Flow ka matlab hai: Jab client kisi API ko access karta hai, toh server kaise verify karta hai ki client kaun hai aur usko kya access allowed hai.
+Example: Tumhari Kubernetes monitoring application hai. User dashboard open karke pod logs dekhna chahta hai.
+Do important concepts pehle samjho:
+- Authentication (AuthN): Tum kaun ho? Identity verify karna.
+- Authorization (AuthZ): Tumhe kya karne ki permission hai?
+
+
+2. Common Authentication / Authorization Mechanisms
+
+Mechanism	    Kaise kaam karta hai	                            Typical use
+HTTP            Basic Auth	Username/password har request mein	    Simple internal API
+API Key 	    Client static key bhejta hai	                    Service API identification
+Session+Cookie	Server session maintain karta hai	                Web applications
+Bearer Token	Client access token bhejta hai	                    REST APIs
+JWT	            Claims wala signed token format	                    API identity/authorization
+OAuth 2.0	    Delegated authorization framework	                Third-party/API access
+OpenID Connect	OAuth 2.0 par identity layer	                    Google/Microsoft login
+mTLS	        Client aur server certificates verify karte hain	Service-to-service security
+
+
+
+
+7. QA Automation — Auth Testing Scenarios
+Test case	Expected result
+Valid access token	200, if authorized
+Missing token	Usually 401
+Expired token	Usually 401
+Invalid signature	401
+Insufficient permission	Usually 403
+Modified JWT payload	Signature validation fail
+Wrong audience claim	Token reject
+Refresh token expired	Refresh request reject
+Reused rotated refresh token	Reject/detect per provider policy
+User A accessing User B's private data	Deny unless explicitly authorized
+
+
+
+Interview takeaway: Auth testing mein sirf valid login verify nahi karna. Token lifecycle, expiry, refresh, permissions, session security, unauthorized access aur negative scenarios bhi validate karne chahiye.
+
+
+
+Agar API 10 users par fast hai, lekin 100 concurrent users par slow:
+- Worker threads busy hain?
+- Database connection pool full hai?
+- Requests queue mein wait kar rahi hain?
+- Async handler ke andar blocking call hai?
+- CPU-heavy processing event loop ko block kar rahi hai?
+
+100 requests aane ka matlab 100 requests immediately execute hona nahi hai. Kuch CPU par chalengi, kuch I/O ka wait karengi, aur kuch queue mein hongi.
+
+Interview mein aise bol sakte ho:
+“An API request travels through the client’s HTTP/TLS layers and OS network stack. On the server, the kernel processes TCP/IP data and makes bytes available through a socket. The server reads and parses HTTP, routes the request to a handler, runs business logic and returns a response. Request execution may use thread pools, multiple processes or an async event loop. The kernel delivers network data; the application server decides how requests are executed.”
+
+
+que. how do you  look at functional accept of testcase and how you expand it to  performance. 
+help and functional in a same approach
+how you design testcase for functional and performance in the same approach?
+your way of looking to it.
+
+Ek test case ko dono angles se design karte hain
+Test case: Different APs par concurrent reboot
+
+Item	                     Design
+Preconditions	             100 test APs online, valid admin accounts, initial uptime recorded
+Action	                     50 users different APs ko reboot request bhejein
+API correctness              Har accepted request ko valid, traceable operation ID mile
+Device correctness           Har target AP ka uptime reset ho aur woh online wapas aaye
+Isolation	                 Unrequested APs reboot na hon
+Completion correctness	     Operation SUCCESS tabhi ho jab defined success condition meet ho
+API performance	             Illustrative target: p95 response time ≤ 500 ms
+End-to-end performance	     Illustrative target: 99% accepted reboots ≤ 120 seconds complete hon
+Stability	                 Unexpected errors agreed limit mein hon; application recovery verify ho
+
+
+p95 ka matlab: 95% measured requests ka response time is value ke andar tha.
+
+Test	    Kya run karenge?	                Kya samajhna hai?
+Baseline	Ek request	                        Single operation ki normal timing
+Load	    Expected maintenance traffic	    Expected usage par requirements meet hoti hain?
+Stress	    Expected load se gradually zyada	Capacity limit aur failure behavior kya hai?
+Spike	    Suddenly large batch	            Sudden traffic par queue/rejection/recovery kaisa hai?
+Soak	  Agreed sustained traffic,longduration	Memory, connections ya pending operations accumulate hote hain?
+
+
+how DNS works?
+
+
+Browser/OS cache check: Kya iska answer pehle se saved hai?
+check in host file (map domain name to ip locally)
+DNS resolver ko query: Cache mein nahi mila toh configured DNS server se poochhega. 
+Ye router, company DNS(DNS resolver provider by ISP), ISP ya public resolver ho sakta hai.
+Resolver cache check: Resolver ke paas valid cached answer hai toh return kar dega.
+Server	Kya batata hai?
+Root DNS	        .com ke DNS servers kahan hain
+TLD DNS	            example.com ke authoritative servers kahan hain
+Authoritative DNS	api.example.com ka actual configured record (ip address)
+
+DNS resolution → TCP connection → TLS handshake → HTTP request
+
+Record	        Meaning	Example
+A	            Name → IPv4	api.example.com → 203.0.113.10
+AAAA	        Name → IPv6	Host ka IPv6 address
+CNAME	        Name → doosra DNS name	www.example.com → example.com
+MX	            Email server	Domain ki incoming email kahan jayegi
+NS	            Authoritative nameservers	Domain ke DNS answers kaun serve karega
+TXT	            Text metadata	Domain verification, email policies
+
+
+https header?
+Type	                     Kaam	                                                Examples
+1. Request headers	       Client server ko context ya preference batata hai	                    Host, Authorization Accept, User-Agent, url method, status code ,remote address, referral policy
+2. Response headers	   Server response ke baare mein additional instructions deta hai	            Server, Set-Cookie, Location
+3. Representation headers	    Body ke data ka format, size ya encoding describe karte hain	Content-Type, Content-Length, Content-Encoding , date
+4. General/common headers      Message handling aur caching control karte hain	        Cache-Control, Via
+
+how to convert http to https? 
+TLS certificate, 
+HTTPS = HTTP + TLS security. Dono request/response carry karte hain; HTTPS connection ko encrypt aur server ki identity verify karta hai
+
+Version of https and which is used mostly?
+HTTP versions HTTPS ke saath:
+Version	        Secure transport
+HTTP/1.1	    TLS over TCP
+HTTP/2	        TLS over TCP
+HTTP/3	        QUIC over UDP; TLS 1.3 integrated
+
+
+What is NAT?
+
+
+NAT ke common types:
+Type	                kya change hota hai?	Use
+SNAT — Source NAT	    Source IP	            Private device se internet access
+DNAT — Destination NAT	Destination IP	        Public endpoint se internal server tak traffic
+PAT	                    IP ke saath ports	    Multiple devices share one public IP
+
+
+
+NMS tool in sadiago, who have some wireless side , 
+cloud requirment and 
+
+introduce?
+how big is your team?
+day to day task of team and yourself?
+feature side you working how much is api tesing ?
+
+walk me through actul example:
+when development design testplan how you approch to develop a testplan?
+
+example of something that relate to actual product?
+explame entire feature and what you working on ?
+
+api  you are tesing is for ?
+some negative , strees, and performance senerio ?
+
+other examples? 
+
+example of performance nad load testing you have done?
+
+if don not have this tool how you perform performance test ?
+using Jmeter
+
+deciding framework:
+what is framework component ? 
+
+how you structure the code to make it modular and easy to tester to add ?
+
+
+shortcoming of current framework ? and How to imporve on?
+
+experience in testing O-ran features?
+specially x-raps and r-apps?
+
+how comfortable in kubernets? Pod goes in code crash loop back state?
+say could not reach ip not reachable?
+
+describe arp protocol? and you debug it in tcp end?
+why arp is need ?
+
+how you added AI to your work flow?
+Log analysis what the gain it breought to your team?
+how yare you shaping to make it very useful ? challanges you face value add to actual workflow?
+what is your streangth as a tech lead?
+
+how do you setup your CI CD piplines ?
+
+if you have to create ci/cd for cloud deployment. how you create ?
+
+what kind of test you select for CI /CD pipeline ?
+
+cloud testing ?
+what are the different chanllanges in on prem vs cloud software?
+how you would test it differently if feature is available onprem and cloud?
+
+i want to test more in 5g side?
+handover , automated load balancing between cell, 
+    how you approch creating test plan ? feature api relating trggering load balancing based  handover?
+what are functional and stress cases ? how you validate its working correctly ?
+
+api ,  what is pci confusing  what the edge case you try to catch?
+
+what is your work flow with developers?
+disagree with developer , how you approch to developer?
+
+ANy quetion ? 
+basacally  : kubernetes , on prem and cloud sysetem (differt cloud provider)
+            5 g and automation :  pytest , own core nw, 
+            ue mix between real and sim ues
+            mimo , ue , 
+            alerting system , event counter , 
+            multiple site how you see , ui side ,e2e feature focus on cloud side.
+
+
+
+
+cu-cp:
+RRC connection establishment success rate. 
+UE registration to PDU-session establishment success/time.
+CU-CP CPU, memory, active UE contexts?
+
+cu-up:
+Aggregate और per-UE achieved throughput।
+End-to-end latency, jitter and packet loss।
+CU-UP CPU per core, memory, NIC throughput
+Available PDCP processing/queue counters
+
+DU:
+Cell aggregate throughput
+PRB utilization
+BLer and harq retransmission
+RLC buffer growth/drops और scheduling delay, जहाँ counters available हों।
+DU CPU per core और processing deadline misses।
+Fronthaul health और synchronization, जहाँ applicable हों।
+
+DU पर cell operational होने और UE की service available
+Measurement	इससे क्या पता चलेगा?
+REST response latency	NMS कितनी जल्दी request accept करता है
+Queue waiting time	Accepted operation execution के लिए कितना wait करती है
+Configuration apply time	CU/DU पर change कब लागू हुआ
+Cell operational time	Cell वास्तव में service देने के लिए कब तैयार हुआ
+NMS state convergence time	Actual change NMS में कब दिखाई दिया
+UE service availability time	User कब connect और traffic चला सका
+
+
+
+=========================
+
+what are the different chanllanges in on prem vs cloud software?
+infra
+scability
+availability
+deployment
+availability 
+networking 
+security
+performance
+storage
+Monitering 
+cost
+
+Scenario 1: Application suddenly gets 10x traffic
+
+-> cloud me horizontal pod scaling enable kar sakte he
+Node capacity available hai ya nahi?
+Autoscaling thresholds correctly configured hain?
+Database increased traffic handle kar sakta hai?
+AWS service quota exceeded toh nahi?
+
+Scenario 2: Application works on-prem but fails after cloud migration
+Suppose ek Python-based network monitoring application on-prem se AWS par migrate ki.
+On-prem application:
+- Static server IP use karti thi.
+- Local MySQL database se connect hoti thi.
+- Internal DNS aur firewall rules par dependent thi.
+Cloud migration ke baad:
+- Pod IP dynamic ho sakta hai.
+- Database RDS private subnet mein hai.
+- Security Group TCP 3306 block kar raha hai.
+- DNS resolution ya connectivity fail ho sakti hai.
+
+
+Scenario 3: Security challenges
+
+On-Prem: Aapko physical server, OS patching, firewall, network segmentation aur access control manage karna padta hai.
+
+Cloud: Security ki responsibility shared hoti hai. For example, AWS underlying physical infrastructure secure karta hai, lekin customer ko IAM permissions, application security, data protection aur relevant configurations manage karni hoti hain. Responsibility service type par depend karti hai.
+
+Unauthorized users ko 403 Forbidden mil raha hai?
+Secrets application logs mein expose toh nahi?
+TLS certificates valid hain?
+Cross-customer data isolation working hai?
+Least-privilege IAM policies configured hain?
+
+
+
+"How would you test an application deployed both on-premises and in AWS EKS, ensuring functional consistency, performance, security and disaster recovery?"
+
+2. Important difference: HA vs DR
+	High Availability (HA)	Disaster Recovery (DR)
+Purpose	Service downtime minimize karna	Major disaster ke baad recover karna
+On-prem	Redundant servers/DCs	Geographically separate DR site
+AWS	Multiple AZs	Often cross-region recovery setup
+Example	Ek server down, doosra traffic handle kare	Entire data center fail ho jaye
+Important: AWS mein multiple AZs use karna regional infrastructure failures ke against resilience deta hai, lekin full-region disaster recovery ke liye commonly secondary AWS Region use karte hain.
+
+
+3. Do we need two fully running environments?
+Zaroori nahi. DR strategies different hoti hain:
+- Active-Active: Dono sites simultaneously traffic serve karti hain. High availability, higher cost.
+- Active-Passive: Primary active, secondary standby. Failure par switch.
+- Warm Standby: DR environment reduced capacity par running rehta hai.
+- Backup & Restore: Backups store karo; disaster ke baad environment restore karo. Recovery comparatively slow ho sakti hai.
+
+
+Key test scenarios:
+1. DNS record failover ke baad correct endpoint resolve karta hai?
+2. Application ne IP hardcode toh nahi ki?
+3. DNS TTL aur client-side DNS cache ki wajah se recovery delay toh nahi?
+4. DR site ke security rules client traffic allow karte hain?
+5. Existing connections disconnect hone par application reconnect kar paati hai?
+6. TLS certificate hostname ke liye valid hai?
+
+

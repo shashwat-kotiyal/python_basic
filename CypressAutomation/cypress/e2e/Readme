@@ -1,0 +1,34 @@
+
+
+npx run cypress
+npx run cypress --headed
+
+npx run cypress --spec cypress\e2e\MyfirstTest.cy.js
+npx run cypress --spec cypress\e2e\MyfirstTest.cy.js --browser chrome
+
+
+spec file(cy.js) --->describe block(test suites)---> it block(test cases) ---> assertion(expect)
+
+
+Locators:  cy.get(Locator)  --->  cy.xpath(Locator)  --->  cy.contains(Locator)
+----------- 
+1. CSS Selector(tag id, tag class, tag attribute, tag attribute value, tag class attribute ))
+2. Xpath
+cy.get('#element-id').type('text')  //id tag is optional
+
+automation framework structure:
+--> reporting mechanism
+--> utilities,
+--> is intregated with ci cd
+
+how to trigger ?
+type of assertion in cypress? 
+what are hooks in cypress?
+is it possible to intract with dom element?
+cy.get('locator').click(), cy.type(),cy.clear(), cy.select(), cy.check(), cy.uncheck(), cy.scrollIntoView(), cy.scrollTo(), cy.trigger()
+cypress with browser stack?  ->time and roi
+how do you conclude reduction in time?
+how you handle timeouts?
+how you find automation test coverage?
+requirment tracibility matrix -> reqid -> test case id -> automation test case id , tools-> which ever lines are executed in automation, those lines are covered in automation, if not then not covered
+

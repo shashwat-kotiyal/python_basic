@@ -1,0 +1,53 @@
+
+performance testing application
+built in java
+
+Featers:
+web 
+typescript
+
+
+How you preapre for performance test?
+get approvals and authorizations,
+APpliction and environment :create seprate environment, to get consistency 
+Request for the test , what to test scenarios, flow
+test data
+Expected behaviour or performance or Basline ? expected performance against no of virtual  user
+eg: 10 user  ->100 ->100 : response time , avg response time ,lag time 
+
+
+TestPlan -> thread -> thread group -> save -> .jmx
+
+
+
+Thread group
+collection of threads or users
+each thread represent one user using the application
+->
+NO of user :10
+ramp up and down :    - setupup and
+Loops / itrations
+
+
+Comtrollers? 
+Jmeter have two kind of controllers Samplers and Logical Controllers
+smaplers and controller
+
+smaplers: 
+    tell jmeter to send requests to a server and wait for the response
+    they are processes in order they appers in the tree
+    Each sampler (expect flow control action) generates one or more sample results
+
+Logical Controllers:
+    determine the flow in which sampler are processed
+    let you customize the logic that Jmeter uses to decide when to send 
+
+
+Listners: 
+    Components that show the result of the samplers
+    Tree |table|graphs
+
+open cmd prompt ->
+
+
+

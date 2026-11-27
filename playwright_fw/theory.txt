@@ -1,0 +1,147 @@
+
+
+##step 1
+1. pip install pytest-playwright
+pip install playwright
+playwright --version
+pytest --version
+pip list
+pip show pytest-playwright
+    https://playwright.dev/python/docs/intro
+    pytest-playwright
+    built-in fixture  page,browser,context
+    automatic browser setup
+    trace, vedio , screenshoot
+     pytest .\tests\test_google.py --screenshot=on
+      pytest .\tests\test_google.py --video=on
+       pytest .\tests\test_google.py --headed
+
+or
+uv add pytest
+uv add playwright
+uv add pytest-playwright
+uv add --dev pytest-html
+uv run pytest --help
+
+
+    how to run pytest:
+    1. create  .py file 
+    2. import pytest write simple line of code    
+    from playwright.sync_api import Page, expect   #expect give smart test assertions like  "page should have this title"
+    3. write testcase    def test_ 
+    open google , accept colies if shown , search playwright 
+    4. handle the Accept all pop up in try CloudWatch
+    5. type in the search box
+    6. press Enter 
+    7. check page title playwright
+    8. run pytest
+
+
+
+##step 2
+create directory and framework structure: 
+tests/          where test script will go 
+pages/          page object model
+conftest.py     for settting up browser fixture
+pytest.ini      for config
+utils           for helpers
+Reports/screeenshots/logs   autogenrated
+
+##step 3
+create conftest.py
+create pytest.ini
+
+
+in conftest
+create 
+fixture : a fixture is reusable piece of code that sets something up before a test runs,
+          and can clean it afterwards.
+make repeated code fixture
+fixture browser
+fixture page
+put test case in test folder
+
+
+in pytest.ini 
+
+addopts = --headed --browser chromium --html=reports/report.html --self-contained-html
+testpaths = tests --slowmo==200
+
+##step 4
+
+
+
+Que: HOW TO RECORD in playwright?
+
+ playwright codegen https://www.google.com
+ demosite: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+ playwright codegen https://www.google.com --target python -o my_test_script.py 
+ --targets: python,python-async,javascript, typescript, java, csharp
+
+
+Que: problem ? What is POM ? How you implement ? how it help? demo?
+Test code and object locators code is all added in same script
+if object locator changes we will have to go to all test scripts 
+where its used and will need to update it manually.
+
+objests are not reusable
+changes are hard to manage 
+not clean
+
+POM is design pattern -> each webpage = One class -> have Locator(how to find) and Actions(what to do)
+class a : web element +methods
+class b : test methods
+
+
+Que: How to use Trace Viewer
+what is Trace Viewer? How?
+    a GUi tool 
+    records traces of your execute tests
+    can replay and inspect visually every action your test performed
+    visual debugging tool
+
+    --tracing pytest --tracing on
+    traces 
+    if you are overwriting default fixture it will not genrate
+    on:
+    off:
+    retain-on-failure:
+    can check using
+
+    playwright show-trace .\
+    https://trace.playwright.dev/
+
+
+
+API testing using 
+APi testing meand sending HTTP requests (like get , Post, Put, Delete) to application's beckend 
+and verify the response (status code, body, headers)
+
+What is api request context:
+
+APIRequestContext is a CLass in playwright
+it gives your methods like .get() .post(), .put(), .delete(),
+we dont create it - get using p.request.new_context()
+
+1 create request context
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        request.context = p.request.new_context()
+
+2 Make api call
+        response = request_context.get("url")
+3 use the response
+        print(response.status)
+        print(response.json())
+        print(response)
+        assert response.ok
+4 despose context
+        request_context.dispose()
+
+
+
+Que: how to do data driven testing?
+
+@pytest.mark.parameterize("username,password",get_csv_data()
+
+pytest .\tests\test_datadrivendemo.py::test_example_json  -s
