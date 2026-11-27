@@ -23,4 +23,5 @@ lint.ignore = ["T201"]
 [dependency-groups]
 dev = [
     "ipykernel>=7.3.0",
+    "pytest-html>=4.2.0",
 ]
