@@ -20,6 +20,7 @@ env/
 *.swp
 
 # Jupyter
+
 .ipynb_checkpoints/
 
 # macOS
@@ -43,6 +44,18 @@ selenium-screenshot-*.png
 *.sqlite3
 *.pickle
 
+
+#node modules 
+node_modules/
+
+log.html
+report.html
+output.xml
+
+test-results/
+playwright-report/
+
 # Large generated files (already handled by Git LFS)
 pandas/data/survey_results_public.csv
 pandas/data/survey_results_schema.csv
+
