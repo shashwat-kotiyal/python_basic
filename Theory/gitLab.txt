@@ -1,0 +1,39 @@
+
+ai software factory,: 
+code.io 
+Then the second thing: auto instrumentation, a new concept in observability (auto instrumentation and auto visualization of metrics). There are zero tools that I talked about there.
+- Automated code reviews and automated security: I talked about codeability.
+- ASR: I recommended incident.io for this only.
+
+
+# Run PowerShell: https://docs.microsoft.com/en-us/powershell/scripting/windows-powershell/starting-windows-powershell?view=powershell-7#with-administrative-privileges-run-as-administrator
+# Create a folder somewhere on your system, for example: C:\GitLab-Runner
+New-Item -Path 'C:\GitLab-Runner' -ItemType Directory
+
+# Change to the folder
+cd 'C:\GitLab-Runner'
+
+# Download binary
+Invoke-WebRequest -Uri "https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-windows-386.exe" -OutFile "gitlab-runner.exe"
+
+# Register the runner (steps below), then run
+.\gitlab-runner.exe install
+.\gitlab-runner.exe start
+
+
+setup:
+
+>>
+>> # Register the runner (steps below), then run
+>> .\gitlab-runner.exe install
+>> .\gitlab-runner.exe start
+
+
+    Directory: C:\
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         11/6/2026   9:06 AM                GitLab-Runner
+Runtime platform                                    arch=386 os=windows pid=42800 revision=66ad5002 version=19.5.2
+Runtime platform                                    arch=386 os=windows pid=41400 revision=66ad5002 version=19.5.2

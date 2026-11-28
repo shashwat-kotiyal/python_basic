@@ -1,0 +1,164 @@
+
+
+
+rach : ran is accepting the rrc setup complete not recived by ran how you debug that?
+
+UE is not initiated rach. you are not getting preamble in setup request at each steup how you debug that?
+you are not getting preabmle from ue how you debug?
+ 
+sent message 2 now expecting message 3 not getting message 3 how you debug?
+
+what is role of ta?
+where to add these values of ta? where to add?
+
+wait and replay back?
+you mean to send rach again or what?
+when we get ta what is next step we are expecting to do?
+where ta comes in picture?
+
+ho?
+xn?
+on target cell not reciving handover complete message how you debug?
+what are the steps you perform?
+
+when reconfig complete not recived, how you debug?
+write test steps?
+
+rrc reconfigration not sucessfully what will happen
+
+how make the rrc reconfig message?
+if rrc reconfig failed what is impact on target cell?
+
+
+what is your exposer about ntn?
+
+what is impact ntn?
+which rrc message impacted?
+sib19?
+
+
+		जैसे ही start होगा, हमें पता चल जाएगा। उसके बाद फिर printable transmission max, maximum कितना? Max कितना हम use कर सकते हैं? उसके ऊपर हम यह नहीं use कर सकते हैं। ठीक है, maximum।
+
+हम जो भी start करेंगे, उसके बाद एक maximum range तक जाएंगे। Maximum, उसके बाद हम नहीं जाएंगे। अगर वो नहीं detect होगा और response नहीं आ रहा है, तो फिर हम retry करेंगे। फिर दोबारा synchronization करेंगे।
+
+जब start जहां से हम करते हैं, जिस Power से, वहां से हम step बढ़ाएंगे। कितने step तक हम जाएंगे? कितने step तक जाना है? वो हम देखेंगे। वो step हमारा 4 या 8 या 6, जो भी रहेगा।
+
+RA response window होता है। एक response window होता है, एक timer होता है। कितने slots तक हमें wait करना है? अगर वो slot तक नहीं आता है, तो that case में we need to go again for synchronization. PSS decode करेगा, फिर C1 decode करेगा आगे। फिर scanning करेगा दोबारा।
+
+RE response window होता है कि जो message आना है, message 2 आएगा ना। Response जो आएगा, वो कितने window में? उसका एक window size बन जाता है। कितने slots लग रहे हैं, 2 या 4, जो भी रहेगा।
+
+मतलब तुम्हारा पूछेगा कि कुछ है। RE symbols कितना है? एक चीज है, इसमें पूछेगा कि नहीं पूछेगा, मेरे को पता नहीं, पर कौन सी beam में जाता है, वो कैसे पता चलेगा? Rach, beam, beam, beam, कौन से जाता है?
+
+Beam तो हम जो initial bandwidth part होता है ना, उसी पे हम configure करते हैं, initial bandwidth part में। नहीं पता, जैसे SSB की beam आती है, Rach जो जाएगा, कौन सी beam लेगा, वो कैसे पता चलेगा? उसका भी एक और, एक B-red occasion बनता है। उस particular occasion में हमें जो B-red channel होता है ना, beam, जो B-red channel हम use करेंगे, तो वही beam हो गया ना हमारा।
+
+जो B-red channel होता है, उस channel को हमें... B-red channel कौन सा है? Logical होता है कि क्या होता है? B-red channel तुम्हारा logical ही होगा ना। PRACH में logical नहीं होता, वो physical channel ही होता है PRACH। नहीं, PRACH logical है, physical channel है, uplink channel है हमारा PRACH। Uplink channel है और वो channel कौन से frequency में काम कर रहा है, frequency gate में।
+
+नहीं इसमें index का formula रहता है। वो तुम्हारा SSB, वो होता है payload, PBSH पे SSB का जो PBSH payload आता है। उसमें आता है, उसमें beam आता है। कौन सी beam use करेगा RACH के लिए? SSB beam होता है। हाँ, वो उसका एक formula रहता है, उसमें से निकालता है।
+
+ये multiple RACH होंगे, क्या होंगे? वो भी इसमें एक concept आता है। कितने RACH multiplex होंगे, वो कैसे पता चलेगा? आता है ना, कितना RACH मिलेगा। मतलब एक ही slot में multiple RACH भी आ सकते हैं, इसमें 5G में। हाँ, एक ही slot में multiple आ सकते हैं। Multiplexing होती है। 		
+
+	पर इसमें multiple होता है। मेरे को भी ढंग से पता नहीं वो idea। इसलिए तो multiplexing pattern आता है इसमें। P-Res multiplexing packet, मतलब rack clinician होते हैं ना इसमें। एक ही slot में multiple clinician हो, तीन। उसमें एक ही slot में दो या तीन भी हो सकता है, ऐसा भी data।
+
+4G, 5G में difference रहता है। तो भाई, इसलिए frequency कहाँ से हो रही है? Time कहाँ से हो रही है? वो start होना, ये चीज होती है और फिर message 1 FDM बताता है ना उसे कि तरह यह message है: 1, 3।
+
+हाँ, उसमें पता चलता है कि multiplexing और फिर क्या मतलब, मेरे को पता नहीं भाई। मैं तो ऐसे ही पूछ रहा हूँ तुमसे। मैं थोड़ा-बहुत कभी पढ़ा। हाँ, अच्छा, मेरे को भी पढ़ना है वो सब deep में। ये सब मेरे को भी पढ़ना है deep में।
+
+ये हो गया और फिर इसमें rach हो गया, इसमें config indices में, zero calling में। जो data है, उसमें एक ही use होता है वो और उसमें एक ही payment भेजता है, SMS जो है। 
+
+			हाँ, उसी की उसमें पूछेगा। वैसे तुम बोलते तो अच्छा हो, तुम sequence अच्छी बताते हो सबकी। Try करो, कैसे RES fail होगा तो क्या करो? 
+			
+
+		Calculation time में उसको minus करेंगे। Calculate TA से real TA को minus करेंगे और जब away from जाएगा, denode भी actual position में जहां था, उससे आगे दूर जाएगा, तो उसको add करते जाएंगे। Timing advance हो जाएगा। उसका actual timing advance इस तरह से होता है।
+
+Timing advance, वो तो अपना पहला message भेजता है, जैसे P-Reg भेजा। उसके बाद उसका response आता है, तो उसी में आ जाता है timing advance। कुछ message भेजेगा तो वो फिर calculate करेगा timing। उससे वो पता चलेगा कि distance क्या है UI का।
+
+Original वाला जो absolute वाला था, और इसमें अगर distance में difference होगा: अगर distance कम होगा तो minus करेगा absolute में। अगर distance ज्यादा होगा तो it will plus करेगा new distance में।
+
+एक timer start होता है, time alignment timer start होता है। जब भी TA (timing advance) configure करता है, उस पर time alignment timer start हो जाता है। वो time alignment timer infinite हो सकता है। मतलब particular, जब-जब तक resource है तुम्हारा, तब तक तुम connected रह सकते हो या फिर उसका एक time होगा।
+
+अगर within that time new timing advance नहीं आता है, relative timing advance अगर कुछ भी नहीं आता है within the time alignment timer, तो क्या होगा? Uplink sync बंद हो जाएगा, downlink sync बंद हो जाएगा, UE rach मारेगा।
+
+ये जो भेजता है, ये बार-बार भेजता रहता है कि ये question पूछा है उसने। Timer 	उसमें बताना है। Code ये होता है, वो कैसे define होता है। Code define का हमारा वो formula है, मतलब tables है। उसके हिसाब से बता देंगे कि उसमें 10 to 4 से divide करेंगे। 9, 2 to 6 to 4 होता है, 27 अगर हो रहा है तो।
+
+नहीं, हाँ, 3 tables होते हैं इसमें। Frame, one thing: 40 का क्या है? Symbol में एक message आता है। हाँ, पता है मुझे तो। Pattern आता है ऐसे ही, DDD pattern।
+
+64 quad है, 256 quad है। 256 quad में twice 8 bit होगा। Code rate होगा, 8 तो multiply हो जाएगा उसमें, तो 7.63 आता है। ठीक है, एक code।
+
+अच्छा, मतलब मैं तो code rate से नहीं करता throughput calculation। मैं तो direct ही बताता हूँ तुझे, फिर उसके बाद 7 point something होता है। नहीं, code rating वो दूसरा concept है भाई। वो loss में तुम mix कर रहे हो, इधर भी कुछ चीज।
+
+Code rate, पहले तो जो तुम magzine बनाते हो ना, वही होता है। Code rate ऐसा रहता है कि... अब मैं सोच रहा हूँ कैसे समझाऊं मैं। नहीं, जो तुम बोल रहे हो, ठीक है, वो सही है। गलत नहीं है जो तुम बोल रहे हो। मैं ये नहीं बोल रहा कि गलत है, पर अच्छा, तुमको इतना knowledge है भाई। अपन ने, मेरे साथ भी ऐसा ही होता है भाई। मेरे को भी ऐसा लगता है कई बार। मेरे को repeat करना पड़ जाता है क्योंकि अपन शायद समझा नहीं पाते, ढंग से बोलना नहीं आता। यही तो मैं बोल रहा हूं, अपन को ढंग से बोलना नहीं आ रहा है।
+
+मतलब मुझे नहीं आ रहा, तुम तो फिर भी ठीक बोल लेते हो। वो code block जो बोल रहे हो ना, वो ऐसा concept रहता है कि तुमने यह bits में बना ली ना। अब इसको ऐसे नहीं भेजते आगे। इसको क्या, एक box में, मतलब number of bits को एक साथ concatenated करके भेजते हैं। तो वो होता है code block।
+
+जैसे तुमने यह बनाया, यह bit निकाला न तुमने। अब यह bit को ऐसे ही नहीं भेजेंगे, bit को अलग-अलग segment में भेजेंगे। तो उसके लिए वो code block बनाते, फिर भेजते हैं। अच्छा, वो अलग है।
+
+जैसे bit आई, तुमने पूरा calculation कर दिया अपन तो। मतलब अपन तो direct 40% overhead और header करके उसको काट देते, मतलब जो theoretical calculate करा है। पर actual calculate करते, जैसे तुम बोल रहे हो, वैसे ही करते हैं, जो actual है, मतलब जो आएगा। पर वो concept अलग-अलग है, मतलब जो थोड़ा code rate और उसका।
+
+तो कौन सी coding scheme इस्तेमाल करते हैं? LDPC coding और वो भी तो होता है इसमें, rate matching। हाँ। हाँ तो नहीं को।
+
+हाँ तो वही तो तुम code rate बोल रहे हो ना, तो वो code rate मतलब। हाँ तो ये codec कहाँ से आता है? इसी से तो आता है। जो तुम बोल रहे थे कि number of bit निकाल ली, उसको code rate से multiply करा। तो code rate generally वो segment use करते हैं।
+
+यह नहीं पता भाई, मुझे नहीं पता यह। यह कैसे करा के, मेरे को भी समझा देना यह। मेरे को नहीं पता। हाँ। set करता है। अगर within the timer जो set रहेगा, GOB का काम ही timer set करना है। Timer set कर दिया, मान लो 1 घंटे का। जरूरी नहीं कि तुम 1 घंटा connected रहोगे। Disconnect हो गए तो timer खत्म।
+
+Obviously अगर तुम 1 घंटे से connected हो और 1 घंटे से ज्यादा connected हो, तो timer expire कर गया। उस timer expire से पहले अगर तुम्हारे पास कोई भी timing advance का कुछ भी message नहीं आया, ठीक है। MAC में आता है ना relative timing advance का। अगर वो message आया तो it's okay। वो दोबारा timing advance calculator में TA भेजेगा और in sync रहेगा।
+
+लेकिन अगर वो time alignment timer expire कर गया, you will go out of sync in uplink and downlink। ये concept है। Uplink and downlink क्यों? सिर्फ uplink का होगा ना? यह तो rest uplink के लिए होता है ना। जब uplink ही नहीं रहेगा तो downlink का क्या मतलब होगा? Downlink तो अलग ही है भाई। Downlink तो पहले ही होता है। हर बार downlink तो पहले ही synchronize होता है, uplink बाद में होता है। Sync चला गया है।
+
+ठीक है, तो तुम उसका feedback कैसे भिजवाओगे Node B को? वो तो उसके बाद वो भी out of sync चला जाएगा ना, जब तुम्हारा अपना channel ही नहीं है तो। नहीं, नहीं है उसका। ऐसे थोड़ी ना, कुछ है। अलग-अलग हैं वो दोनों relations। 
+
+Downlink synchronization तो हमेशा ही होता रहता है क्योंकि यह periodic base पर अपना SYNC भेजता रहता है। SYNC, MAP है ना? पर uplink synchronization जब होता है, जब UE को भेजना हो uplink में, तो दोनों अलग-अलग चलते हैं। ऐसा नहीं कि uplink fail हो गया तो downlink भी fail हो जाएगा।
+
+तो कब होता है downlink synchronization? हाँ? हाँ, पीछे कौन सा है? हाँ, उसको बोलते हैं उसको। अरे गड़बड़ बोल रहे हैं यार। मेरी understanding गलत है या तुम्हारी understanding गलत है? 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. x2 setup cretaion sctp
+
+measurment report
+a1
+a2, 
+a3  tcell rsr= th + hys +offset
+
+1.
+
+ue  --->  scell  ----> targetcell
+ 
+ 
+            ho request
+			ho response ack
+	<---	
+	rrc reconfig 
+	ho cmd
+			sn status transfer
+    rach 
+	rrc reconfig complete
+	
+	
+			वो नापता है। उसके हिसाब से distance को validate करता है कि कितनी देर में पहुँचा और कितना power loss हुआ। उसके हिसाब से timing advance देता है।
+
+अगर मान लो, कोई data 0.5 ms में पहुँच गया उसके पास, और उसको next data कितनी देर में मंगाना है। मान लो, next fourth subframe में आएगा या किसमें आएगा, जहाँ भी आएगा, तो कब भेजेगा वो? वो timing advance बताता है।
+
+ये Hostile में TA-Add कहाँ होता है? वो ऐसा पूछ रही थी। TA-Add कहाँ होता है? Timing, वो RRC message है। वो Random Access Response में आता है, पहली बार timing advance। उसके अलावा timing advance RRC reconfiguration में भेजता है। MAC में timing advance का वो है, DCI MAC में। जैसे Logical Channel ID है ना, वैसे ही Logical Channel ID है वो। Uplink Logical Channel ID में आता है TA।
+
+Det var det ikke, var det det, ikke? Ja, at der er bare 			DCI में uplink, जिसमें क्या नाम है? Logical Channel ID में, LCID में आता है, MAC में। वो सब नहीं बोला मैंने उसे। हाँ वो बोलना था ना: वही कि किस message में आता है। मतलब वो expectation था कि तुझे बताना है वो message कौन सा message है।
+
+मैंने तो random writer response में भेजा था। Next time से वो time: each and every, जो भी uplink resource देगा, uplink grant जो भी देगा, जो भी uplink resource के लिए PUSCH configure करेगा UE के लिए, वो PUSCH में particular slots में भेजना है। कब भेजेगा? वो slot में कब भेजना है? वो timing TA भेजता है, DCI में decode करेगा तो logical channel ID, MAC layer को decode करेगा। तो LCID रखता है, logical channel ID TA के लिए। कितना bit का था size, देख लेना uplink TA का। वो TA से decide करता है कि अच्छा, slot 5 में मेरे को इस time भेजना है data या wait करना है।
+
+पता नहीं यार, समझे? दिमाग ही खराब हो रहा है, दिन अच्छा नहीं जा रहा। हाँ, बहुत ही गंदा गया भाई interview, नहीं लेगी। ये तो ही होगी, क्या पूछा? 		पहली बार required message जो MF को भेजा, ठीक है। Zero DV MF को भेजा। MF उसको reject कर सकता है, मतलब reasons को reject कर दिया। आज एक वाला जो अपन ने discuss किया था, वो भी मैंने उसे बोला: एक वो reason हो सकता है, security parameter नहीं मिल रहा है। ये वाला बोला था, फिर उसके बाद यही इसने अटका दिया यार। बेकार गया, बहुत बेकार गया था ना interview। अरे easy था, पर अपन उसने ऐसा अटका दिया ना, बोले, TA कहाँ add होगा, वो कौन? 
+
+
+
+how do you write test plan?
+can you tell complete attach flow ?

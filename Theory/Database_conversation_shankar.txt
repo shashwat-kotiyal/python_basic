@@ -1,0 +1,39 @@
+	होगा जब तक तुम उस table को `table` से start run नहीं करते हो यानी कि analyze नहीं करते हो।
+	उसके बाद आता है कि ये maintenance चीजें होती हैं।
+
+Database team का काम होता है कि table की maintenance automatic तरह run हो। जैसे हर रोज हमारा delete, update होता है तो backend पे हम लोग job लगाते हैं कि table हमेशा analyze करे। Table के pages को वो हमेशा analyze करके reclaim कैसे करते हैं?
+
+Auto vacuum करके है एक। Vacuum run करने का, analyze run करने का, वो space use करने वाला release करता है। उससे क्या होता है कि ये one of the reasons for getting slowness है। Bloating बोलते हैं उसको, actually table bloat करते हैं।
+
+Table bloat हो गया तो query slow होती है। तुम मार रहे हो SELECT statement, आप VACUUM मार रहे हो। लेकिन तुम्हें slow आ रहा है, लेकिन मेरे सभी को slow आ रहा है क्योंकि segmentation tables पर इतना है। इसकी वजह से वो आ रहा है।
+
+हमारा first step वही होता है: indexes use हैं, tables में slots हैं, VACUUM run हुआ है, यानी statistics। मैं layman language में बोलूंगा: maintenance job run होता है कि नहीं उस table पर। बस simple, मेरा इतना ही है।
+
+तुम term छोड़ रहे हो, VACUUM होता है। नहीं नहीं बताओ, बताओ यार। मुझे तो system जाना सही है, थोड़ा-बहुत पता होना चाहिए। VACUUM, bloating और VACUUM होता है।
+
+हाँ, अच्छा। share block, web page block लगता है। Block लगने के बाद क्या होता है, cloning start कर देती है। Block होता है। Normally होना क्या करता है ना, table के लिए कोई acid और atomic operation होना चाहिए। वो concept बोल रहे हो क्या? उसके लिए acid operation होना चाहिए या atomic operation होना चाहिए database में ऐसा?
+
+अच्छा, यह compare अभी close to मुझे 101 है। तो मैं क्या कर रहा हूँ? मैं आपको example के लिए WhatsApp कर रहा हूँ। Correct, काम एक time से होता है। मैंने देखा है ना, research में हम क्या कर रहे हो? वो suggest कर रहे हो। तो suggest क्या करता है? इतनी भी consistent properties suggest करना, जैसे वो maintain करता है। यानी कि मुझे जो देता है, मैं required देता हूँ, मुझे दे देगा।
+
+20 का जो मुझे required है, 101, आपने 101 को क्या कर रहे हो? मान लो आप 220 कर रहे हो। हाँ, ID change कर रहे हो। लेकिन मैं तो data 101 का search कर रहा हूँ, तो मुझे वो data 101 का आएगा।
+
+So that is आप जो कह रहे हो: consistency जो होती है, वो Postgres में MVCC करके आती है। Multi-version क्या करता है, वो maintain करता है। यानी कि जो block आप update कर रहे हो, उसका एक और version है।
+
+Memory में master process रहता है। वो update को maintain करता रहता है।
+
+अरे ये देखो, वही है। यही है कि जैसे अगर question आया कि slowness आ रही है, तो हम क्या-क्या check करेंगे? पहले उसको देखेंगे कि table bloat हो रहा है तो नहीं। Last statistic: कोई lock तो नहीं लगा है, जैसे lock लगता है।
+
+हाँ जी, ठीक है। वही मतलब, उस time पे मेरा एक 
+
+भैया। ये तो query optimization कर दिया। Query optimization, indexing और maintenance करते रहना। हाँ वही मैं तो common ही समझना चाह रहा हूँ क्योंकि मैं तो जानू नहीं। To know more about the statistics optimizer internet पर देख सकते हैं।
+
+चलो, इसमें पढ़ने के लिए क्या ऐसा कुछ है क्या? कुछ बोलो suggest करो, तो database कैसे, थोड़ा high level की। जाओगे तो कैसा है? तुम्हारा single click है लेकिन आपको पता होना चाहिए कि हाँ, इसके पीछे logic क्या है, वो तो है। लेकिन AWS RDS तो मुझे लग रहा है कि easy है।
+
+देखते हैं, मैंने थोड़ा कुछ explore किया। आप भी थोड़ा करिए और मस्त यार, interesting है। जैसा कि king का concept मैंने बताया आज। Version update करना है क्या? इधर database पर final version चाहिए, basic नहीं. Version update एक तो it's one of the core databases को. हाँ सही बात है. Database update करना है और मेरा Oracle से Postgres में data migration करना है. अरे boss, Oracle से अलग है यार तुम. मैं database के, अलग ही दुनिया में चला जाता हूँ आज-कल. हाँ नहीं, सभी अलग-अलग हैं यार, सभी बड़ी-बड़ी चीज 
+
+
+
+
+==========================
+
+ 
