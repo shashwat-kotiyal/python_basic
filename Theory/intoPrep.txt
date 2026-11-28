@@ -1,0 +1,190 @@
+
+
+
+
+
+
+INTRO: ===
+
+
+In my recent project i worked as senior engineer , to deliver cloud services accross the orgainization to improve relabilty of services  ,  to imporve relabilty 
+
+with automation implementatiton we reduce the RTO by 60%
+we attend release plan , coordinates with development too, validate 
+
+manage infrastructure and application realibility, 
+deployment , monitering , creating and managing cicd pipeline using jenkins
+configure
+
+
+ifc terraform, bash scripts, currently working with client 800+ servers,
+configration server managment 
+
+terraform,
+
+
+
+combination of different clouds ,  asure cloud, aws cloud , 
+i have worked on different projects
+ 
+for release flow i have applied branching and leveling stratgies, 
+i have applied github actions 
+
+tools
+how you created cicd 
+
+
+what is terraform backend?
+what is terraform modules? -> resuable code, time saving , easy to maintain, standardize the process,
+deployment strategies? what you used and why you used?
+what you understand by web hook? write->push -> jenkins
+what resource you have used in AWS?  -> 
+how you set CICD pipeline
+
+
+
+Okay this is the interview because we are taking something very necessary, I think. Yes, right. I'll do a little bit of that. I'll use that. I'm going to go back and see how it goes. 
+
+
+
+
+
+=============================================
+quehave you production issue
+grafana th value pass 95 percent what basic analysis you do?
+check what exactly impacted
+if application how many user are impacted
+check alert , monitering cloudwatch
+
+last commit id , last deployment, last sucuessful build
+when up , check recent changes ,
+
+what are benefit of blue green and rolling update
+
+scan and checkmarks?
+
+vermnebality ?
+route table, matrics of cloud match , utilization of memory , 
+security rule , nacl, reboot , move to health 
+
+1. have you implement anythong using ai in your project?
+
+autoscaling ? 
+if new instance is not launching what are the check you do?
+capacity managment? desire , max , min, scaling policy
+
+iam role permission -> launch templete co -> autoscaling policy
+mostly desire capcity is already max capacity 
+
+For cost optimization what you have done?
+
+
+Iam role and identiy difference?
+
+load is high what you do?
+what is oaam kill?
+how you trace the network path of your server?
+
+
+
+
+IaaS , PaaS, SaaS
+
+
+
+7760991269 
+
+
+
+ये सारी कौन सी चीजें use कर रहा था, तो हम ये नहीं करेंगे। जब अपना ये दोनों का exchange हो गया कि “भाई, हाँ मैं AES256 कर रहा हूँ,” तू बोल रहा है, “हाँ मैं भी AES कर रहा हूँ,” तो जब भी हमारे communication में शायद ये MD5 use कर रहा होगा, “हाँ मैं भी MD5 कर रहा हूँ,” तब हमारा communication हो जाएगा। तब मैं तुझे Cisco key भेजूंगा और वो पूरी encrypted है। सब एक secure way। तेरे को भी वही key मुझे भेजना है।
+जब हम देखेंगे कि दोनों के पास same Cisco key है, तब हमारा वो main mode खत्म हो जाएगा। मतलब हमारा connection establish हो गया। अब quick mode में हम data को भेज सकते हैं और quick mode में 3 packets होते हैं। उसके पहले और दूसरे packet हम Quick Mode को किससे encrypt करेंगे या क्या करेंगे? कौन सा protocol use करेंगे? उसमें Quick Mode के लिए mostly ESP और AH, ये protocol use करते हैं हम।
+ये उसके encryption और authentication के लिए है, Quick Mode के। और 9th packet, मतलब nothing but your pure secured communication या application packet, मतलब जहां से data pass हो रहा है।
+Prefer 6 के लिए, लेकिन हम वो भी use करते हैं, ICMP। ICMP बोलते हैं। ICMP वो packet flow भी करते हैं ना? हाँ, second वाला होता है ना? हाँ।
+ऐसे init क्या था? हाँ, correct. मैंने तो यह पढ़ा नहीं। मेरा basic मुझे तो यह पता था। नहीं, एक बार discuss किया। हाँ, IPv2 में शायद packets और कम कर दिए हैं। हाँ, 4 packet मतलब वही हुआ, aggressive mode हो गया। हाँ, वो go through कर लेना। मुझे लगता है कि हाँ, इसको shrink कर दिया उन्होंने। जो quick mode है, उसको एक single packet बना दिया। हाँ।
+किसी ने पूछा कि test case कैसे बनाते हैं? इसमें क्या-क्या test case बना सकते हैं, किसी networking में? मतलब, exam security के कुछ test case क्या बना सकते हो? Test case तो कुछ नहीं होता। इसमें तो ज्यादा से ज्यादा troubleshooting के लिए पूछेंगे। VPN fail हो गया तो क्या check करेंगे?
+इसमें लिखा हुआ है कि test case बनाने हैं, MCQ। इसमें तेरे JD में लिखा है क्या? हाँ। नहीं भाई, वो test case नहीं बताओगे। एक बार वो ChatGPT को पूछ के देखना फिर।
+मैंने जितना networking में interview दिया है, वो नहीं पूछते हैं। They have asked you: "You made the troubleshooting steps complete." पहले तो तुम topic को बताओ। फिर तुम्हारा VPN नहीं चल रहा है, तुम क्या check करोगे?
+"VPN नहीं चल रहा तो क्या करेंगे?" "VPN check." "VPN नहीं चल रहा है तो फिर हम उसकी जो commands होती हैं, पहले 6 packets के लिए वो check करेंगे। Like `show` ऐसे क्या Cisco quality check करोगे? मतलब ये IPsec ही check करेंगे, VPN ही।"
+VPN SSL भी होता है। मैं अभी तुमको IPsec का बता रहा हूँ। ये VPN दो ही हो सकता है: IPsec या SSL। वैसे तो RSA token वाला भी होता है, जिससे हम certificates वगैरह लेते हैं। PM VPN भी होता है, लेकिन mostly IPsec वगैरह use होते हैं।
+Apollo 2 वगैरह में तो इतना easy हो गई है कि तुमसे IPsec की troubleshooting पूछी। उसमें दो protocols होते हैं:
+- ISAKMP, जो first 6 के लिए रहता है।
+- ESP, जो last 3 के लिए होता है।
+तुम उसके states check करोगे। पहले ISAKMP state check करोगे: कौन से state में है?
+- Init, मतलब अभी start हो रहा है।
+- Negotiation, मतलब key exchange में है।
+हुआ है? हाँ तो ये troubleshooting तुम करोगे। Interface देखोगे तुम। Peer IP के properly configured होना या नहीं check करोगे। Interface, उसका tunnel interface up है या down है।
+ये सारी चीज-चीजें। कुछ command पूछते हैं क्या? जैसे मेरे को तो कुछ command पता नहीं हैं। यार, initially बस Cisco ही चलता था। अब तो कैसे सब Jio ही हो गया है?
+Commands पूछे भी तो तुम commands याद नहीं कर पाओगे भाई। इतना मैं 10 साल से networking में काम कर रहा हूँ। मुझे commands याद नहीं। ठीक है sir।
+Understanding है वो तो बता सकते हैं। मैंने cold call interview में Jennifer की command याद करने का try किया था। नहीं, memorize होती भाई, नहीं हो पाती। मेरे को Linux की command याद नहीं होती। नहीं कर सकते। Commands कितनी हैं आपको अगर?
+Basic तो concept पता रहना चाहिए मेरे हिसाब से। Guys, concept ठीक है, यह पता है। Concept है। बाकी मैं देखूंगा। VLAN में भी इसने बहुत सारी चीजें लिखी थीं यार। बहुत सारी अलग-अलग type की VLAN लिखी थीं: VRF, VLAN पता नहीं। एक minute.
+L3 VPN, MCLAG, LACP, L2 VPN, VPLS, NGMBPN, ये सब लिखा है। देख, सब कुछ पूरा:
+- started
+- networking protocol
+- BGP
+- OSPF
+- ISIS
+- ARP
+- VLANs
+- MPLS
+- L3 VPN
+MCLAG तो अगर वो बोले, "VPN और IPsec में क्या अंतर है?" तो क्या बोलूंगा? उससे पहले भी तो कुछ होता था। VPN बोलते हैं तो फिर VPN वाला VPN है, IPsec VPN है। VPN है, ऐसा सब VPN है।
+ये लिखा है: MCLAG, LACP। ये switching protocol है। देख लो एक बार Google कर लेना। LACP शायद मुझे लगता है redundancy के लिए होता है।
+- L2VPN: मुझे लगता है frame relay हो सकता है। एक बार Google करके देखना।
+- VPLS
+- NGM VPN
+- FPNs: let's connect point to point
+
+अच्छा. Next में एक question है: Frame Relay example of L2VPN. Frame Relay बता सकता है L2VPN के बारे में. L2VPN में MPLS के बारे में बता सकता है. पता नहीं sir. हाँ एक बार पढ़ लेगा, ठीक है. Frame Relay में कुछ भी. मेरे से इतना ज़्यादा नहीं पूछेगी. मेरे में application भी है ना, science में. हाँ.
+
+पहले simple, मेरे हिसाब से कैसा है? तुमको कोई definition नहीं पूछने वाला है. बस तुमको concept पता रहे, है ना? तो तुम्हारी बात बन जाएगी.
+
+अब जैसे IPsec VPN और SSL, इसमें ये difference है कि SSL VPN application layer पर काम करता है. इतना L7 VPN हो जाएगा mostly.
+
+इसमें मुझे 11 packet exchange होते हैं. वो भी थोड़ा सा complicated है. मेरे को अभी तक पूरे वो याद नहीं पाए हैं. But वो ठीक है. जैसे तू HTTPS डालता है, कोई browser पर डालता है, तो वो कैसे communication करता है, key वगैरह लेने के लिए, मतलब trusted है या नहीं, सारी चीजें. तेरा SSL VPN के वो 11, 13, ब्रार, जो भी लगे तो वो सही कर लेना. वो तो SSL VPN का part है.
+
+तूने L3 VPN बोला था, उसके part में IPsec हो गया. IPsec के mode: GRE, SVTI, DMVPN, ये सारे उसके parts हो जाएंगे. मैं तुझे बहुत detail में बता रहा हूँ, CCNA level का जो भी हमने पढ़ा था. फिर एक NGM VPN भी लिखा है इसने. NGM VPN नहीं पता. ठीक है. EVPN लिखा है और VXLAN लिखा है. VXLAN? हाँ. नहीं ये दोनों नाम मुझे पता हैं. हो सकता है कि ये latest terminologies कुछ आई हों. नहीं, ये तो बहुत time से पहले भी पढ़ा था. मैंने एक बार VXLAN पढ़ा था. हाँ, पहले पढ़ा हुआ था. 6-5 से 6 साल हो गए. मैंने कोई interview नहीं किया अभी.
+
+ऐसा proper network नहीं था. बस वो fort में था, Bangalore में था. बाद में इधर आया. उसमें इन लोगों ने मुझे normal बस 
+
+
+maang.in/system-design#curiculum
+
+oops
+design pattern , stretagy, observer 
+good UML
+
+concurency + speed 
+
+design : how you design multile consimer and producer bounded queue.
+booking system lock the seat if some other is booking 
+LRU cache 
+design langraph?
+how do you write builder parts , 
+state managment and session managment, 
+how you save checkpoint 
+
+save session key and move it across different workers
+cellid saved and move to paralle threads
+
+hld:
+1.terms
+2.case studies (25 cases): live streaming ,whatsapp chat, 
+3. DDIA (design data intencsive application) mit
+4. 
+
+realgood framework:
+preparing knowlede and preapring delivery 
+chess.com design
+
+CFTD: concept, framework forms, tequnie tectics, debuging ,progression 
+AI
+1.basic ML, DL, API
+2. llm internals sttention, 
+inference how you deploy prefill heavy , decode heavy, kv cache, how to do kv cache handoff,route request,
+how to build apps
+3. how you buils streaming , 
+build your own inference engine
+software factory
+
+
+request to network stack to os stack, procees and handle to , how threading works

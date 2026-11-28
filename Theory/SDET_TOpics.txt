@@ -1,0 +1,108 @@
+
+
+MObileum :
+
+please tell about yourself and roles and responsibility?
+Total years of experience?
+
+elebroate test automation framework you worked on?
+
+how you handle dynamic elements?
+
+experience on cypress?
+
+how would you handle expections?
+Experience in api testing?
+list of api request method that you used for api test validation?
+
+what is mean by authourization
+elobrate agile scrum methodalogy?
+elobrate defect lifecyle , managing defect reporting tracking?
+
+how do you ensure test coverage?
+
+steps to configure ci/cd?
+
+
+
+
+Which test automation tools and frameworks have you used in production projects 
+(e.g., 
+Selenium,
+ Playwright,
+ Cypress,
+ Appium,
+ RestAssured, 
+ Karate,
+ TestNG,
+ JUnit,
+ PyTest)?
+ 
+ Name your primary programming language(s), and for each tool say whether you used it at an expert, working, or basic level.
+ 
+ 
+ 
+ 
+ 
+ Framework Architecture & Ownership
+
+Describe an automation framework you designed or significantly re-architected from scratch.
+What design patterns did you use (Page Object Model,
+ Screenplay,
+ data-driven,
+ keyword-driven,
+ BDD)? 
+ How did you handle test data,
+ configuration, 
+ reporting,
+ and reusability?
+ What was your level of ownership 
+ (design, implementation, maintenance, mentoring)?
+ 
+i  have  re-architected python based framework with team  from scratch.
+In my last project we used keyword driven robot framework with frontend via js and fastapi for highly distributed cloud native telecom platform.
+By front end we select test bed and test tropology selection, and test suite and testcase selection and setup reservation, 
+which integrated with Jenkins  CI for different different suite like sanity, smoke, regression also configured poll scm for devSecOpes and piplelines.
+ Jenkins git pulls and trigger Robot framework which contains keyword and testcases which uses Facade pattern which intern uses python in background ,
+ we uses decorator pattern to convert python function to keyword, created different class with pydantic validations,
+ also use page object model for web automation for ssh we have diverse requirement we uses builder pattern ,
+ for logger uses singleton pattern, created utilitiy classes. we incorporated solid principles where it is possible and maintain simplicity and modularity.     
+
+
+
+Describe your hands-on experience automating API and backend testing. Which protocols and tools have you worked with (REST, GraphQL, gRPC, SOAP, Postman/Newman, RestAssured)? 
+Mention any contract testing (e.g., Pact), schema validation, database validation, authentication handling (OAuth, JWT), or service mocking/virtualization you implemented
+
+
+
+How have you integrated automated tests into CI/CD pipelines (e.g., Jenkins, GitHub Actions, Azure DevOps, GitLab CI)?
+ Describe how you organized test suites (smoke, regression, sanity), ran tests in parallel,
+ used containerized or cloud-based execution (Docker, Selenium Grid, BrowserStack, Sauce Labs), and used quality gates to block releases.
+ 
+ Yes i have integrated automated test in CI using Jenkins. We have classified test cases according to priority in smoke  with minimal set of cases runs on every commit, sanity which will run for 4 hrs,  regression run for 8hrs  and full regression runs for 24-48 hours for stability and weekend runs .
+ 
+ 
+ 
+Flaky Tests, Reliability & Metrics
+Describe a situation where your automation suite had significantflakiness or reliability problems. 
+How did you find the root causes (timing/waits, test data, environment, dependencies), and what fixes did you put in place?
+Which quality metrics do you track (pass rate, coverage, defect leakage, execution time, MTTR), and how have you used them to improve release quality?
+
+
+
+Describe your experience leading QA efforts at a senior level. 
+How many engineers have you mentored or led?\
+How have you driven shift-left practices, 
+such as working with developers on unit/integration test coverage,\
+code reviews for test code,
+or defining acceptance criteria with product teams?
+Give one example where your QA strategy prevented a major production issue.\
+
+I have experience in leading the team of 4- 8 members , mentoring , code reviewing and quality check and end to end ownership.
+left shift of quality starts for the code reviews what to push after that we have ran code coverage using SonarQube and image scan using trivy  after creating image running OWASP zap . QA strategy is very important every time it prevent the production issue like 
+some time developer uses the images and packages to fast track his work or unknowingly which have found during venerability scan  left shifted the process. Running of OWASP -ZAP and finding top 10 venerability prevented major security issues in production. Running regression and stability test prevent sudden breakdown in production.
+
+
+What hands-on experience do you have automating mobile (iOS/Android, native/hybrid) and cross-browser testing? Describe the device and browser coverage strategy you used, and any real-device cloud platforms you worked with.
+I have used Appium for android mobile testing for simple use case , like attaching ue and checking snir values, and finding ips  and cell id ue attached to. 
+i have used AWS and GCP cloud platforms

@@ -1,0 +1,80 @@
+
+
+11years 5 compny why this swicth?
+
+what your current product ?
+
+what exactly you are look you have change 5 compines?
+
+how many per du ru? 
+how many du per cu?
+same or sperate automation team?
+airspan part of automation or system integration team ?
+role and responsibilities seprated ?  
+
+
+
+how you write the testcase what ever cgi it got is valid or not?
+
+report cgi -> PLMN, NCI, TAC
+
+on meaurment report?
+
+simulate testcase?
+
+do we need ho senerio to test anr?
+
+why ue go and attach other ue?
+
+
+idle mode anr will happen?
+are we doing something to trigger measurment reports?
+
+public network macro cell?
+epc fa
+
+real mobiles
+product is devlop for public network?
+
+resume more in cu or highe layers or lower layers?
+how much expose to mac layer?
+
+understanding about link adaption?
+
+what is modulation?
+
+there are 2 ues both are at cell center how does link adaption work in 2 ues 
+and what is the input link adaption module will take to produce required o/p?
+i/p to linkadaption module and whats the output?
+
+how you can say it will use it will use mcs 27?
+
+if channel is good it will always use mcs28?
+
+what is rank indication?
+how gnb decide rank indication?
+does gnb decide rank indication?
+
+does ue recived rank indication, ri transmitted by gnb ?
+
+what is openloop and close loop link adaption?
+
+if my system is not configured for csi and pmi can i have link adaption or on what basic?
+based on harq nack ?
+
+have you ever tested link adation what link adaption trying to achive?
+
+what rsrp and rsrq? -> it is at waht level and where it measure?
+how measure rsrp and rsrq?
+
+how this is related to snir and rssi?
+from where you get snir, how measure it , where all you measure it and what all points?
+where it is reported?
+
+whatever snir value we see in mobile and what in gnb whats the difference between these two?
+
+ue will report what snir and gnb will report what stream snir value?
+based on snir value what is the decision taken by gnb , is there any desicion taken by gnb , it is used for what?
+
+
+what snir value for gnb is it for ul and dl?

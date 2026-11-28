@@ -1,0 +1,8 @@
+
+
+
+bandit password:
+6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR
+
+bandit1@bandit:~$ cat ./-
+PK8fYLZg2hnHSz83plBL1iEPKdD3QToB

@@ -851,3 +851,19 @@ Ismein hum step by step configure karenge:
 
 Production-level takeaway
 Ek successful VPC-to-VPC connection ke liye 5 cheezein simultaneously correct honi chahiye: forward route, return route, Transit Gateway forwarding, security permissions aur running application.
+
+
+
+
+making s3 static page:
+
+s3 access using iam policies, based on identity which will be attced to role user or group
+bucket policy , resource based policy
+blocking public access
+to ACL
+object ownership
+encription,
+versioning 
+availibility in 3 region
+ecr enable
+bucket private
