@@ -1,0 +1,555 @@
+
+
+
+
+Jayakrishna Araveti 
+
+
+what if we need data from multiple tables in the same api call?
+One API call can still hit multiple tables — you combine them in the service layer, usually with SQL.
+
+Does it mean that if GraphQL is present then we don't need manual implementations of POST, GET request handler APIs in route.ts on server side
+No. GraphQL does not remove the need for server-side handlers. It changes what you write, not whether you write them. GraphQL replaces many REST routes with one GraphQL endpoint + resolvers. You still write server logic; the shape is just different.
+If you're on Next.js route.ts, you'd typically have something like app/api/graphql/route.ts instead of ten separate REST files — not zero handlers.
+
+does PRISMA works only with postgres? Do we have similar libraries for NoSQL
+Prisma = mostly relational DBs. For NoSQL, use the official driver or an ODM like Mongoose for MongoDB. There isn’t one universal Prisma equivalent across all NoSQL databases — each DB has its own ecosystem.
+ 
+Can Prisma handle Stored Proc and user defined functions?
+Prisma can call them, but not manage them well.
+
+Stored procedures
+No first-class support — you can't define or migrate stored procs in Prisma schema.
+x` 10:15 AM  
+Do we use the ORM in Azure Cosmos DB for mapping?
+Gaurav Gupta_TA 10:16 AM 
+Use the Cosmos SDK (or Mongoose for Mongo API)
+Ajay Sarswat 10:15 AM  
+If possible, could you also include GraphQL Federation and provide some references or resources to learn more about it?
+Gaurav Gupta_TA 10:17 AM 
+GraphQL Federation lets multiple teams run separate GraphQL services (subgraphs) that compose into one unified API for clients.
+Vinay Chandel 10:15 AM  
+As we are adding one more layer of prisma between backend and postgres, will it slow down the processing time ??
+Gaurav Gupta_TA 10:18 AM 
+Prisma adds a thin layer of cost. For typical backends it’s negligible compared to Postgres and network time. Optimize the DB (indexes, query shape) before worrying about removing Prisma.
+Anonymous attendee 10:17 AM  
+then how do we handle a scenarion where we have a complexy query for say a report generation?
+Gaurav Gupta_TA 10:18 AM 
+Prisma for day-to-day app data. For reports — SQL you control (raw, view, or function), often async, sometimes on a read replica so you don’t slow down production writes.
+Ajay Sarswat 10:19 AM  
+Can we have the hands on GraphQL Federation with microservices like structure?
+This question has been answered live
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:20 AM 
+Yes — GraphQL Federation is built specifically for that: each microservice exposes its own GraphQL subgraph (its own schema and resolvers), and a gateway (like Apollo Router or GraphQL Mesh) stitches them into one unified graph for clients to query. If you want, share your service boundaries and I can sketch a concrete federation setup (subgraph schemas, entity keys, and gateway config) for hands-on implementation.
+Ejan 10:19 AM  
+so this is not the consideration for a report genration scenario? rt?
+Gaurav Gupta_TA 10:20 AM 
+Don’t pick or drop Prisma for reports because of speed. Pick how you run the query (SQL, async, replica) based on report size and freshness.
+Anonymous attendee 10:20 AM  
+Can Prism be configured for an existing DB with some data?
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:21 AM 
+Yes. Prisma can be pointed at an existing database with data already in it by running `prisma db pull` (introspection) to generate a matching schema from your current tables, after which you configure the connection and use it as normal.
+Shashwat Kotiyal (You) 10:21 AM  
+cant we do same with pydantic models?
+Gaurav Gupta_TA 10:22 AM 
+No. Pydantic only validates and types Python objects — it does not connect to Postgres or read your DB schema. For the Prisma-like part in Python, use SQLAlchemy or SQLModel for DB access, and Pydantic for API request/response models.
+Anonymous attendee 10:22 AM  
+or is there a tool exist to geerate a schema from the existing DB?
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:23 AM 
+Yes. Prisma's own introspection command, `prisma db pull`, does exactly that by reading your existing database and generating a matching `schema.prisma` file automatically.
+Soham Kar 10:22 AM  
+Hi, i just joined the meeting, please can we discuss what advnatage does prisma give us? i mean we are already using typescript for type safety and using fastapi in backend with explicitly declared fields, isn't this just an extra step? i dont understand
+Gaurav Gupta_TA 10:26 AM 
+TypeScript and FastAPI types only protect your app code — not your database.
+
+Prisma adds:
+
+Talks to Postgres — connection pooling, queries, transactions (types alone can't do this)
+Schema ↔ code sync — if a column is removed in DB, Prisma types break at build time
+Migrations — version-controlled DB changes
+Query builder — type-safe where, include, select without hand-writing SQL for every CRUD call
+Without Prisma you'd still need something — raw SQL, pg, SQLAlchemy, etc. You'd manually keep types in sync with the DB, which drifts over time.
+Abhik Dutta 10:23 AM  
+IS Prisma a open source ORM tool?
+Gaurav Gupta_TA 10:24 AM 
+Prisma is open source (Apache 2.0). The core ORM, CLI, and client are free. Some extras — like Prisma Data Platform / Accelerate — are paid cloud services, but the ORM itself is open source.
+Ajay Sarswat 10:23 AM  
+Can we use or setup GraphQL with Prisma as type, model and schema also define in GrsphQl?
+Gaurav Gupta_TA 10:24 AM 
+Yes, they work well together — but they serve different roles.
+
+Prisma defines your DB schema (schema.prisma) and generates a type-safe client for Postgres.
+
+GraphQL defines your API schema (what clients can query) — usually in .graphql files or code-first with Pothos, Nexus, or TypeGraphQL.
+
+Typical setup: Prisma talks to the DB; GraphQL resolvers call prisma.user.findMany() etc. You can generate GraphQL types from Prisma with tools like Pothos + prisma plugin or typegraphql-prisma, but you still maintain two layers — DB schema (Prisma) and API schema (GraphQL) — unless you use codegen to sync them.
+Vinay Chandel 10:24 AM  
+can we get /Select specific  columns in the result or it would give the complete db rows of the result as the object .
+Gaurav Gupta_TA 10:25 AM 
+Yes — you can pick specific columns. Prisma doesn't always return full rows.
+
+Use select to choose fields:
+
+await prisma.user.findMany({
+  select: { id: true, email: true }
+});
+Or include for relations only when needed. Without select, you get all scalar columns on that model (not every table in the DB — just that model's fields).
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:25 AM 
+Yes, Prisma lets you select specific columns instead of getting the full row: by default a query like `findMany()` returns all scalar fields, but you can pass a `select` option (e.g. `prisma.user.findMany({ select: { id: true, email: true } })`) to fetch only the columns you want, or use `include` to also pull in related tables' data alongside chosen fields.
+Anonymous attendee 10:26 AM  
+How is it different from Hibernate ORM tool?
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:27 AM 
+Prisma is a TypeScript/JavaScript ORM that uses a separate declarative schema file to generate a fully type-safe client with explicit, stateless queries and built-in migrations, whereas Hibernate is a Java/JPA ORM that maps annotated entity classes directly to tables and manages them through a stateful, session-based persistence context with implicit dirty-checking and caching. In short, Prisma favors explicit, type-safe simplicity for the JS ecosystem, while Hibernate offers a more feature-rich but implicit, "enterprise" object-relational mapping model for the JVM ecosystem.
+Anonymous attendee 10:26 AM  
+if using prisma , then we can write only simple crud queries, what if we want custom or complex queries?
+Gaurav Gupta_TA 10:27 AM 
+You can still run complex queries — just not always through Prisma's builder.
+
+Simple CRUD → use Prisma's API (findMany, create, etc.)
+
+Complex queries → use $queryRaw or $executeRaw with your own SQL (JOINs, CTEs, aggregations, reports). Prisma runs the SQL and returns results — you keep the connection and pooling.
+Anushka Sehrawat 10:26 AM  
+Can you please provide an example where prisma might also be prone to SQL Injection
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:28 AM 
+Prisma can be vulnerable to SQL injection when using its raw query methods—like `$queryRawUnsafe` or `$executeRawUnsafe`—if user input is directly concatenated into the query string, e.g. `` prisma.$queryRawUnsafe(`SELECT * FROM User WHERE email = '${userInput}'`) ``, since these methods bypass Prisma's automatic parameterization. This risk doesn't apply to the standard type-safe API (like `findMany` with `where` clauses) or to `$queryRaw` used properly with tagged template literals, both of which safely parameterize inputs by default.
+Ayan Bhattacharya 10:26 AM  
+Is it required to install PostgreSQL also?
+Gaurav Gupta_TA 10:28 AM 
+Prisma doesn't include Postgres — you need a Postgres database somewhere.
+Vinay Chandel 10:27 AM  
+Can we see the SQL generated by prisma ,  is there a chance the SQL generated by prisma for complex queries is not fully optimized and can be slow to run ???
+Gaurav Gupta_TA 10:28 AM 
+Yes, you can see the SQL. Enable query logging in Prisma:
+
+const prisma = new PrismaClient({ log: ['query'] });
+Or use Prisma Studio, or inspect logs in dev. You’ll see the exact SQL sent to Postgres.
+Ajay Sarswat 10:27 AM  
+does prisma studio run on different port or same as postgresql server?
+Gaurav Gupta_TA 10:29 AM 
+Different port. Prisma Studio is a local web UI (usually http://localhost:5555) that connects to your Postgres server (default port 5432). Studio doesn't replace or run on the same port as Postgres — it's a separate dev tool on your machine.
+Anonymous attendee 10:28 AM  
+then again its query raw which is query right then sql injection ? then prisma? could u explain
+Gaurav Gupta_TA 10:30 AM 
+Prisma protects you in both cases — if you use it correctly.
+
+Normal Prisma queries (findMany, create, etc.) — fully safe. Prisma uses parameterized queries; user input never goes into the SQL string.
+
+$queryRaw with tagged template — also safe:
+
+await prisma.$queryRaw`SELECT * FROM users WHERE id = ${userId}`;
+Prisma turns ${userId} into a bound parameter, not string concatenation.
+
+$queryRaw with plain string — unsafe:
+
+
+await prisma.$queryRawUnsafe(`SELECT * FROM users WHERE id = '${userId}'`);
+Anonymous attendee 10:28 AM  
+will Prisma handle rollback automatically?
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:29 AM 
+Not fully automatically on its own, Prisma only rolls back changes automatically within an explicit `$transaction` block if an error is thrown (all queries in that transaction are reverted), but individual queries run outside a transaction are not automatically rolled back if a later, separate query fails.
+Saptaparni Dey 10:29 AM  
+So can we say Prisma acts as a wrapper on top of any database ? How is it different from directly crud/jpa repository ?
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:31 AM 
+Yes, Prisma essentially acts as a type-safe wrapper/abstraction layer that translates its client API calls into raw SQL for the underlying database (Postgres, MySQL, SQLite, etc.), whereas a JPA/CRUD repository (like Spring Data JPA) is itself built on top of a full ORM (Hibernate) that manages a stateful persistence context, entity lifecycle, and implicit dirty-checking—so Prisma is generally more lightweight and explicit, while JPA repositories offer more automatic, object-graph-aware persistence management at the cost of added complexity and "magic."
+Anonymous attendee 10:29 AM  
+Can you also talk about the limitatios of Prisma if any?
+Gaurav Gupta_TA 10:30 AM 
+Not universal — only supports specific DBs (Postgres, MySQL, SQLite, etc.), not Cosmos, Redis, etc.
+Complex SQL is awkward — heavy JOINs, CTEs, reports → you fall back to $queryRaw
+Stored procs / UDFs — callable but not managed in schema or migrations
+N+1 risk — careless include can fire many queries
+Generated SQL — may be slower than hand-tuned SQL on hot paths
+Serverless cold starts — client + engine add startup cost
+Two schemas to maintain — Prisma schema + GraphQL/API layer if you use both
+Large apps — some teams outgrow it and move hot paths to raw SQL or lighter tools (Drizzle, pg)
+MongoDB support — limited compared to Mongoose
+No full DB admin — migrations and Studio help, but not a replacement for DBA tooling
+Anonymous attendee 10:30 AM  
+So Prisma can be used only when we are using Javascript/Typescript based backend like nodejs, nextjs etc, correct me if I am wrong?
+Gaurav Gupta_TA 10:31 AM 
+Prisma is built for JavaScript/TypeScript (Node.js, Next.js, NestJS, etc.). That's where it's mature and widely used.
+Anonymous attendee 10:30 AM  
+$queryRaw / $executeRaw = write custom SQL yourself for complex cases then why prisma? couldnt understand if using query raw sql injection ?isnt it?
+Gaurav Gupta_TA 10:31 AM 
+ou use Prisma for 80% simple CRUD — type-safe, no SQL strings, migrations, schema sync. For the 20% complex cases (reports, CTEs), you drop to $queryRaw only where needed. You still get connection pooling, one client, and safe parameter binding — without writing all SQL yourself.
+Anonymous attendee 10:30 AM  
+will this support cascade delete?
+Gaurav Gupta_TA 10:32 AM 
+es. Prisma supports cascade delete in two ways:
+
+Database level — set onDelete: Cascade on a relation in schema.prisma; Prisma migrations apply it to Postgres foreign keys. Deleting a parent row auto-deletes children in the DB.
+
+Prisma Client — when you delete() a parent, related records are removed if the FK has ON DELETE CASCADE in the DB.
+Ajay Sarswat 10:30 AM  
+Can Prisma ORM be used with MySQL?
+Gaurav Gupta_TA 10:32 AM 
+Yes. Prisma supports MySQL (and MariaDB). Set provider = "mysql" in schema.prisma and point DATABASE_URL at your MySQL instance. Same Prisma API — findMany, migrations, Studio — works the same as with Postgres.
+Aman Anand 10:32 AM  
+for shared repo push we can also use liquibase for version control instead of using Prisma ?
+Gaurav Gupta_TA 10:33 AM 
+Liquibase = version control for DB schema. Prisma = ORM + its own migrations. Use Liquibase if your team standard is Java/enterprise migration tooling; use Prisma Migrate if you're on Node/TS with Prisma.
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:33 AM 
+Yes. Liquibase can be used instead of Prisma Migrate to version-control and manage database schema changes via changelogs in a shared repo, since it's a database-agnostic migration tool that works independently of any specific ORM, though you'd lose Prisma's tight integration where the schema file and generated type-safe client stay automatically in sync with migrations.
+Ajay Sarswat 10:33 AM  
+How can we find, update, or create a record if it doesn't exist, using a single Prisma query?
+Gaurav Gupta_TA 10:33 AM 
+Use upsert — one Prisma call that updates if the record exists, creates if it doesn't:
+
+await prisma.user.upsert({
+  where: { email: "gaurav@example.com" },
+  update: { name: "Gaurav" },
+  create: { email: "gaurav@example.com", name: "Gaurav" },
+});
+where must use a unique field (id, email, etc.). Prisma translates this to a single INSERT ... ON CONFLICT (Postgres) or equivalent on MySQL.
+Shashwat Kotiyal (You) 10:33 AM  
+why postgress is used  not sql ?
+Gaurav Gupta_TA 10:34 AM 
+Postgres is SQL — SQL is the language; PostgreSQL is a database that runs SQL (like MySQL, SQL Server, Oracle).
+Anushka Sehrawat 10:34 AM  
+In prisma deploy, we should have a server hosted somewhere right? How does it know which prod server to deploy the schema to?
+Gaurav Gupta_TA 10:35 AM 
+When you run prisma migrate deploy (in CI/CD or on deploy), it connects to whatever database that env var points to:
+
+
+# prod pipeline sets this
+DATABASE_URL="postgresql://user:pass@prod-db-host:5432/mydb"
+Shashwat Kotiyal (You) 10:34 AM  
+ya why not use mysql or sqllite database
+Gaurav Gupta_TA 10:35 AM 
+Prisma doesn't pick a server on its own — you tell it via DATABASE_URL.
+
+When you run prisma migrate deploy (in CI/CD or on deploy), it connects to whatever database that env var points to:
+
+# prod pipeline sets this
+DATABASE_URL="postgresql://user:pass@prod-db-host:5432/mydb"
+Typical setup:
+
+Dev → local Postgres URL in .env
+Staging → staging URL in staging CI/env
+Prod → prod URL in prod CI/env (secrets vault, GitHub Actions, Vercel, etc.)
+You need:
+
+A hosted Postgres somewhere (RDS, Supabase, Neon, etc.)
+Your app server deployed (Vercel, AWS, etc.)
+Migrate step in deploy pipeline with the correct prod DATABASE_URL
+Bottom line: Same Prisma command everywhere — the environment variable decides which DB gets the schema. Wrong URL = wrong DB, so prod secrets must be locked down in CI/CD.
+
+ya why not use mysql or sqllite database
+
+You can — Prisma supports MySQL and SQLite too. Postgres is a common default, not a requirement.
+Anonymous attendee 10:35 AM  
+How does Prima know that what is changed in a DB for an upgrade scenario? any temp tables gets created in DB?
+Gaurav Gupta_TA 10:36 AM 
+If someone changes prod DB manually (outside Prisma), Prisma won't know — your repo and DB drift apart. Fix with prisma migrate diff or db pull to reconcile.
+Anushka Sehrawat 10:36 AM  
+Then what is the difference between migrate dev and deploy if the DB server is same for deploy and migrate dev?
+Gaurav Gupta_TA 10:37 AM 
+If both point at the same DB: bad idea for prod — migrate dev can reset data and is meant for dev only. Best practice: migrate dev on local/dev DB; migrate deploy on staging/prod with the same migration files from git.
+
+dev = develop and generate migrations. deploy = run already-approved migrations safely in prod.
+Shubh Mandalia 10:42 AM  
+I use Rails for backend. In it, I have schema.rb file. If I use prisma, will the db be defined in schema.prisma or schema.rb or both?
+Gaurav Gupta_TA 10:45 AM 
+Rails owns the DB via ActiveRecord: migrations in db/migrate/, snapshot in schema.rb.
+
+Prisma owns it via schema.prisma + prisma/migrations/.
+
+Prisma is for Node/TypeScript backends, not Ruby/Rails. A Rails app doesn't use Prisma — it uses ActiveRecord, which already gives you models, migrations, and schema.rb.
+
+If you somehow used both on the same DB: you'd have two sources of truth (schema.rb + schema.prisma) — they drift, migrations conflict. Don't do that.
+Satish Hirwmath 10:43 AM  
+Is prisma only used for nodejs or it support other frameworks
+Dr Sabyasachi Mukhopadhyay IIT KGP 10:47 AM 
+Prisma is primarily built for the Node.js/TypeScript ecosystem, but it also officially supports other JS/TS-based frameworks and runtimes built on top of it, like Next.js, NestJS, Express, Deno, Bun, and even edge/serverless environments via Prisma Accelerate, though it doesn't support non-JavaScript languages like Java, Python, or Go (those ecosystems have their own separate ORMs).
+Christy Jose 10:43 AM  
+Like Prisma for relational database, do we have for non relational databases? or is it not needed or we can use Prisma itself?
+Gaurav Gupta_TA 10:47 AM 
+Prisma works mainly with SQL databases (Postgres, MySQL, SQLite). It has limited MongoDB support, but not Redis, DynamoDB, Cosmos, etc.
+Shireesha Palathuri 10:45 AM  
+OKTA & microsoft Authenticator works as authenticators. What makes Oauth different from those?
+Gaurav Gupta_TA 10:48 AM 
+Okta / Microsoft Authenticator = who you are (identity + login)
+
+Okta = identity platform (SSO, user directory, MFA)
+Microsoft Authenticator = MFA app (approves login on your phone)
+OAuth = protocol for granting access (a standard, not an app)
+
+Lets an app access your data without your password
+Example: "Login with Google" or an API accessing your calendar
+Shubh Mandalia 10:48 AM  
+Is active recod of rails and prisma similar in what it provides?
+Gaurav Gupta_TA 10:48 AM 
+ActiveRecord is inside Rails; Prisma is standalone for Node/TS. If you know Rails models, Prisma Client will feel familiar — same idea, different syntax and ecosystem.
+Bhargava Ramanarayana Golakoti 10:48 AM  
+is Prisma same as Entity frame work?
+Gaurav Gupta_TA 10:49 AM 
+Both are ORMs — they map database tables to code objects and handle queries/migrations.  EF Core is Prisma for the .NET world
+Anonymous attendee 10:54 AM  
+How validation of access token works? Whether it's valid or not?
+Gaurav Gupta_TA 10:59 AM 
+Your API checks the token on every request — the auth server issued it, your API verifies it.
+
+Common steps:
+
+Extract token — from Authorization: Bearer <token> header
+Check signature — JWT signed by auth server (Okta, Azure AD, etc.); verify with their public key (JWKS endpoint)
+Check claims — not expired (exp), correct audience (aud = your app), correct issuer (iss)
+Optional — check scopes/roles (read:orders), call introspection endpoint for opaque tokens
+Ajay Sarswat 10:55 AM  
+How can we use NextAuth.js to authenticate against Azure Active Directory while enforcing custom, app-specific roles or permissions?
+Gaurav Gupta_TA 11:00 AM 
+NextAuth = Azure login. Roles live in Azure app roles, your DB, or group mapping — then inject into session and check on every protected route/API. NextAuth handles login via Azure AD; you manage roles yourself.
+
+Setup:
+
+Register app in Azure Entra ID (AD) → get Client ID, Client Secret, Tenant ID
+Configure NextAuth Azure AD provider with those credentials
+User logs in → NextAuth gets Azure token + profile
+Amit Manchanda 10:57 AM  
+are there any study materials prescribed for full understanding and covering full syllabus, this questions for all the sessions , sepcially for session like fondation models where topic is vast
+This question has been answered live
+Anonymous attendee 10:58 AM  
+session:{strategy:database } ? what does this mean?
+Gaurav Gupta_TA 11:00 AM 
+it means sessions are stored in your database, not in a cookie/JWT.
+Jishan Baig 10:59 AM  
+how prisma relates to spring boot rest data framework which also provides api layer if data objects are created
+Gaurav Gupta_TA 11:01 AM 
+They operate at different layers — Prisma is not an API framework. Prisma replaces JPA, not Spring Boot. You still write API routes in Node; Spring Boot can generate those for you if you use Spring Data REST.
+Shashwat Kotiyal (You) 11:01 AM  
+how issue JWT and when TLS security is used?
+Gaurav Gupta_TA 11:01 AM 
+After the user proves identity (login via Okta, Azure AD, username/password), the auth server issues a JWT containing claims (user id, roles, expiry). The client stores it and sends it on later requests (Authorization: Bearer <token>). Your API validates it — no login call every time.
+Anonymous attendee 11:03 AM  
+can you elaborate more on these two? when to use wha?
+This question has been answered live
+Anushka Sehrawat 11:04 AM  
+We can also generate JWT token using certain libraries for DB based authentication as well right?
+Gaurav Gupta_TA 11:05 AM 
+After the user logs in with username/password (checked against your DB), your backend issues a JWT using a library — no Okta/Azure needed. User sends email + password → You verify against DB (Prisma/bcrypt)
+→ If valid, sign a JWT with a secret key → Return token to client
+Anonymous attendee 11:04 AM  
+Can NextAuth support custom auth? like verify username paswword with our own DB?
+Gaurav Gupta_TA 11:06 AM 
+Yes. NextAuth supports custom DB login via the Credentials provider. CredentialsProvider({
+  async authorize(credentials) {
+    const user = await prisma.user.findUnique({ where: { email: credentials.email } });
+    if (!user || !bcrypt.compareSync(credentials.password, user.passwordHash)) return null;
+    return { id: user.id, email: user.email };
+  }
+}) NextAuth isn't only for Google/Azure/Okta — Credentials provider = your own DB auth. You handle hashing, validation, and roles; NextAuth handles session management.
+Jayakrishna Araveti 11:05 AM  
+i believe google will not allow localhost callback URL's , sow how will app registrations works
+Gaurav Gupta_TA 11:06 AM 
+Authorized redirect URIs:
+  http://localhost:3000/api/auth/callback/google   ← dev
+  https://myapp.com/api/auth/callback/google       ← prod
+Ajay Sarswat 11:06 AM  
+What are the use cases for JWT-based sessions compared to database sessions? Should they ever be combined, or is choosing one enough?"
+Gaurav Gupta_TA 11:07 AM 
+JWT sessions — token in cookie/header, no DB lookup per request. Fast, stateless, good for APIs and serverless. Hard to revoke instantly (valid until expiry).
+
+Database sessions — session ID in cookie, full session in DB. Easy to revoke (delete row), audit trail, good when you need "logout everywhere" or instant ban.
+Anonymous attendee 11:08 AM  
+Is the Microsoft's or any other Authentication architecture similar as Google, or it changes as per the provider ?
+Gaurav Gupta_TA 11:08 AM 
+Same core architecture — different provider details.
+
+All major providers (Google, Microsoft/Azure AD, Okta, Auth0) use OAuth 2.0 + OpenID Connect (OIDC). The flow is the same:
+
+App → redirects to provider login → user authenticates
+    → provider redirects back with code → app exchanges code for tokens
+Ajay Sarswat 11:09 AM  
+Is it advisable to use both JWT and DB sessions, or is one sufficient?
+Gaurav Gupta_TA 11:09 AM 
+One is usually enough — pick based on your needs.
+
+Use JWT if you want speed, serverless/API scale, and can live with delayed revoke (until token expires).
+
+Use DB sessions if you need instant logout, ban users immediately, or session audit trails.
+Anonymous attendee 11:10 AM  
+should we write these code for each function? or can we enable for the entire app?
+Gaurav Gupta_TA 11:10 AM 
+Enable it app-wide — don't repeat auth in every function.
+Anonymous attendee 11:11 AM  
+how to do so in the app level?
+Gaurav Gupta_TA 11:13 AM 
+Next.js / NextAuth:
+
+middleware.ts — protects all matching routes in one place
+export { default } from "next-auth/middleware";
+export const config = { matcher: ["/dashboard/:path*", "/api/:path*"] };
+API routes: wrap once with a helper or use middleware — not per-function if (!session) everywhere.
+
+Express/NestJS: use middleware or guards applied at router/app level.
+
+
+app.use("/api", authMiddleware);  // all /api routes protected
+Anonymous attendee 11:12 AM  
+Can we make the redireect url dynamic, the page where the user last visited or from page where the authentiction started ?
+Gaurav Gupta_TA 11:13 AM 
+Yes — pass the original page as a callbackUrl and redirect there after login.
+Abhik Dutta 11:12 AM  
+How JWT is related to OAuth2.0?
+Gaurav Gupta_TA 11:14 AM 
+OAuth 2.0 is the protocol (how apps get permission to access resources). JWT is a token format (how identity/permissions are packaged).
+
+Relationship:
+
+OAuth defines the flow (login → get token → use token on API calls)
+JWT is one way to encode the access token or ID token — not required, but very common
+OAuth flow → issues tokens → token is often a JWT (signed JSON with user id, scopes, expiry)
+Abhik Dutta 11:16 AM  
+JWT is one way of implementation to tokenize in OAuth 2.0 - is this correct thinking?
+Gaurav Gupta_TA 11:23 AM 
+Yes — that's correct.
+
+OAuth 2.0 defines how you get a token (flows, grants, endpoints). It does not mandate JWT as the token format.
+
+Token can be:
+
+JWT — structured, self-contained, verifiable locally (most common today)
+Opaque — random string, validated by calling the auth server
+So: OAuth 2.0 = the protocol. JWT = one popular implementation choice for encoding the token. Your thinking is right.
+11:19 AM  
+11:21 AM  
+Shashwat Kotiyal (You) 11:21 AM  
+what is 12 salt rounds?
+11:28 AM  
+11:50 AM  
+11:51 AM  
+11:57 AM  
+12:00 PM  
+12:01 PM  
+12:01 PM  
+12:02 PM  
+12:02 PM  
+12:03 PM  
+12:05 PM  
+12:07 PM  
+12:07 PM  
+12:09 PM  
+12:09 PM  
+12:10 PM  
+12:10 PM  
+12:11 PM  
+12:12 PM  
+12:12 PM  
+12:12 PM  
+12:18 PM  
+12:20 PM  
+12:22 PM  
+12:22 PM  
+12:23 PM  
+12:24 PM  
+12:27 PM  
+12:40 PM  
+12:40 PM  
+12:41 PM  
+12:43 PM  
+12:44 PM  
+12:45 PM  
+12:46 PM  
+12:47 PM  
+12:51 PM  
+12:52 PM  
+12:52 PM  
+12:53 PM  
+12:53 PM  
+12:53 PM  
+12:53 PM  
+12:54 PM  
+12:55 PM  
+12:57 PM  
+01:00 PM  
+01:00 PM  
+01:00 PM  
+01:03 PM  
+01:07 PM  
+01:13 PM  
+01:14 PM  
+=========================
+Ajay Sarswat 10:41 AM  
+Could yo please explain Zustand library V/S browser indexedDB?
+Gaurav Gupta_TA 10:43 AM 
+Zustand is in-memory app state (RAM; gone on refresh unless you persist). IndexedDB is a browser disk database that keeps data after refresh. They solve different jobs; Zustand can save to IndexedDB.
+Shubh Mandalia 10:44 AM  
+Will we also create a staging server in the course?
+Gaurav Gupta_TA would like to answer this question live.
+Rajdeep Ghosh_TA 10:47 AM 
+not really a server at today’s planned handson , but we can take this into account for the coming classes
+Ajay Sarswat 10:50 AM  
+Facing an issue, I’m not able to create Gorg account with hotmail and outlook e-mail account?
+Rajdeep Ghosh_TA 10:56 AM 
+can you try out with gmail ?
+Ajay Sarswat 10:59 AM  
+Can we use Tanstack in-place of Redis? Please explain
+Gaurav Gupta_TA 11:00 AM 
+No. TanStack Query caches data in the browser for one user's tab; Redis is a shared server-side store many users and servers read from.
+Shubh Mandalia 11:04 AM  
+What is Redis used for?
+Rajdeep Ghosh_TA 11:05 AM 
+Redis is an in-memory data store used for caching, session storage, and fast key-value lookups to speed up applications.
+Anonymous attendee 11:06 AM  
+how convert localhost:3000 URL to production systemwith specific domain or production URL?
+Gaurav Gupta_TA 11:08 AM 
+You don’t rewrite localhost:3000. Deploy the app (e.g. Vercel), attach your domain, and put the live URL in an env var like NEXT_PUBLIC_APP_URL — never hardcode localhost.
+Akshay Patil 11:19 AM  
+how to implement logic where if we want to change model in streamText() during production?
+Gaurav Gupta_TA 11:20 AM 
+Don’t hardcode the model in streamText(). Read the name from an env var, feature flag, or DB, pass that into streamText({ model }), then change the value in prod without a code change.
+Paul Jacinth 11:22 AM  
+Any recommended books for this course? In general for AI Native SE topics we thru through in this course.
+Gaurav Gupta_TA 11:31 AM 
+Chip Huyen’s AI Engineering is the best general book. Pair it with Designing Data-Intensive Applications for data/cache, and use the Next.js + Vercel AI SDK docs for the web/agent bits — those beat most books
+Jayakrishna Araveti 11:44 AM  
+What are the tradeoff's of having React, tanstack + python VS react+nextJS
+Rajdeep Ghosh_TA 11:45 AM 
+TanStack + Python backend gives you full control and language flexibility for the API layer but means managing two separate deployments and no built-in SSR; Next.js gives you integrated SSR/routing/API routes in one JS/TS codebase but ties you to Node/Vercel-style conventions and less backend flexibility.
+Krishna sagar 11:53 AM  
+Send us this Preview Chearsheet-env-variabe.md
+This question has been answered live
+Anonymous attendee 11:58 AM  
+can we use Supabase like platform's  for postgress?
+Gaurav Gupta_TA 12:00 PM 
+Yes — Supabase is managed Postgres plus auth, storage, and APIs; you can use it instead of self-hosting Postgres when you want that bundle, not just a database.
+Shubh Mandalia 12:01 PM  
+In what directory do we need to install the app?
+This question has been answered live
+Krishna sagar 12:04 PM  
+PS C:\youtube\upgrade\05-09-2026>   --typescript --tailwind --app --no-src-dir --no-eslint \
+At line:1 char:5
++   --typescript --tailwind --app --no-src-dir --no-eslint \
++     ~
+Missing expression after unary operator '--'.
+At line:1 char:5
++   --typescript --tailwind --app --no-src-dir --no-eslint \
++     ~~~~~~~~~~
+Unexpected token 'typescript' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingExpressionAfterOperator
+ 
+PS C:\youtube\upgrade\05-09-2026>   --import-alias "@/*" --use-npm --yes
+At line:1 char:5
++   --import-alias "@/*" --use-npm --yes
++     ~
+Missing expression after unary operator '--'.
+At line:1 char:5
++   --import-alias "@/*" --use-npm --yes
++     ~~~~~~~~~~~~
+Unexpected token 'import-alias' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingExpressionAfterOperator
+Gaurav Gupta_TA 12:11 PM 
+PowerShell treated those --flags as a new command. Put the whole thing on one line, starting with npx create-next-app@latest . — don’t use \ (that’s bash).
+Vipul Anand 12:25 PM  
+Stil confused about which directory to make the project in, do we make a new directory, create next app in that directory and paste the various folders from each sections in that directory?
+Rajdeep Ghosh_TA 12:29 PM 
+see the app should be named cineseat . then put the folders inside the cineseat in the proper path as mentioned in the readme
+12:45 PM  
+01:04 PM  
+01:06 PM  
+01:08 PM  
+01:08 PM  
+01:09 PM  
+01:09 PM  

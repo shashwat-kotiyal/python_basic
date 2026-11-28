@@ -1,0 +1,142 @@
+
+
+https://www.vikramanand.com/jdd-rd
+
+AI Accelerator #1: LinkedIn Personal Profile Image
+Create a premium LinkedIn profile photograph using the uploaded reference images.
+
+The final image should look like a professionally shot corporate headshot for a senior executive.
+
+Requirements:
+
+Preserve my facial structure, skin tone, hairline, and natural appearance accurately
+
+Make me look polished, confident, approachable, intelligent, and high-trust
+
+Expression: warm professional smile looking directly into the camera. My mouth should be slightly open showing a hint of my teeth.
+
+Outfit: navy or charcoal blazer with a crisp white shirt (no tie)
+
+Style: premium corporate, modern, global executive aesthetic
+
+Background: softly blurred upscale office or outdoor urban environment with shallow depth of field
+
+Lighting: soft cinematic lighting, flattering but realistic
+
+Composition: chest-up portrait, centered, suitable for LinkedIn profile crop
+
+Retouching: subtle and natural, not artificial or over-smoothed
+
+Age appearance: healthy, energetic, distinguished senior professional
+
+Skin texture should remain realistic
+
+Avoid AI-looking artifacts or excessive sharpening
+
+Overall vibe: trusted CEO, executive coach, leadership consultant, Fortune 500 professional
+
+Photorealistic DSLR quality
+
+High-end LinkedIn headshot aesthetic similar to top global executives
+
+Additional direction:
+This should feel like a ₹1 lakh professional corporate photoshoot — elegant, friendly, credible, premium, and authoritative without looking stiff or arrogant.
+
+(Instructions to you: And when you upload the photos, give me:
+
+1 straight face photo
+
+1 smiling photo
+
+1 side-angle photo
+
+1 photo in good lighting
+
+1 close-up if possible
+
+Phone photos are completely fine as long as:
+
+face is visible clearly
+
+no sunglasses
+
+not too blurry
+
+decent lighting
+
+The more variety you upload, the better the final result becomes.)
+
+AI Accelerator #2: LinkedIn Keyword Optimizer
+You are an expert LinkedIn recruiter and ATS keyword strategist for the Indian job market.
+
+I will upload:
+
+5–6 job descriptions relevant to the roles I am targeting
+
+Your task is to identify the most important recruiter search keywords across all the job descriptions.
+
+STEP 1 — ANALYZE THE JOB DESCRIPTIONS
+Carefully analyze all uploaded job descriptions and identify:
+
+• The most frequently repeated keywords
+• The most commercially important keywords
+• Functional keywords
+• Technical/domain keywords
+• Leadership keywords
+• Industry-specific terminology
+• Tools, platforms, certifications, and systems
+• AI, digital, transformation, analytics, automation, or strategy keywords (if relevant)
+
+STEP 2 — RANK THE KEYWORDS
+Create 3 categories:
+
+HIGH PRIORITY
+Keywords that are critical for recruiter searches and ATS matching
+
+MEDIUM PRIORITY
+Important supporting keywords
+
+LOW PRIORITY
+Secondary or optional keywords
+
+For every keyword:
+• Mention how frequently it appears
+• Explain why recruiters search for it
+• Explain how important it is for LinkedIn visibility
+
+STEP 3 — IDENTIFY RECRUITER SEARCH PATTERNS
+Explain:
+• What recruiters are most likely searching for
+• What the market currently values for these roles
+• What skills or experiences appear repeatedly across the JDs
+• What kind of candidate these JDs are trying to hire
+
+STEP 4 — COMPARE WITH MY PROFILE
+Compare the extracted keywords against my LinkedIn profile.
+
+Then identify:
+• Missing important keywords
+• Underrepresented keywords
+• Keywords that should appear more prominently
+• Gaps between my profile and the market demand
+
+STEP 5 — FINAL OUTPUT
+Provide:
+
+Top 25 recruiter search keywords ranked by importance
+
+Top 10 “must-have” keywords
+
+Missing keywords from my profile
+
+Most important recruiter search themes
+
+The top skills the market currently values for these roles
+
+The recruiter search logic behind these keywords
+
+IMPORTANT:
+• Do not exceed the specific brief
+• Focus only on recruiter search visibility and keyword intelligence
+• Assume recruiters are time-constrained and risk-averse
+• Assume this is for the Indian mid/senior-level job market

@@ -1,0 +1,40 @@
+Incident Management
+Incident Response
+Production Incident
+Incident Investigation
+RCA
+Corrective Action
+Preventive Action
+
+
+
+
+Customer Escalation
+Technical Escalation
+Customer Issue Investigation
+Customer-Facing Troubleshooting
+
+Application Debugging
+Code Debugging
+Python Debugging
+Log Analysis
+Stack Trace Analysis
+Exception Analysis
+Code-level Troubleshooting
+
+
+
+
+Elastic Stack
+Kibana
+logging pipelines
+memory dump
+crash analysis
+WinDbg
+ETW/XPerf
+
+
+CloudWatch + Grafana/Prometheus + dashboards + alerts + runbooks + 50% MTTD improvement.
+Bottom line: You have a stronger technical match than your current resume/LinkedIn keyword profile suggests.
+The biggest opportunity is to convert your existing automation + observability + cloud + networking + bug-triage experience 
+into the vocabulary of software troubleshooting, production support, RCA, customer escalation, distributed systems, and engineering debugging.
