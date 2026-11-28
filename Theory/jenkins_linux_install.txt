@@ -1,0 +1,306 @@
+bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFTSUFUTFdGSTdON1VOT1IyWUM3JTJGMjAyNjA5MTglMkZ1cy1lYXN0LTElMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjA5MThUMTcxOTI3WiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNlY3VyaXR5LVRva2VuPUlRb0piM0pwWjJsdVgyVmpFSUwlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkZ3RWFDWFZ6TFdWaGMzUXRNU0pITUVVQ0lRRFVGUGxMdW8lMkJrOWd3TGlkbzdzVmtuWXFnaktjZ0JRenRlb1dJSFh5MmtKd0lnYzFjeFdSR2pHZ083SnFqd3dVQnRkVXNDeVpJTWV3V2o2RlhlSW1QSEgyd3FxUU1JU2hBQUdnd3lNekV5TmpneU1UazNOelVpREtRMEFPeHF5ZG9tN2dqSlFDcUdBOHNuY3ppTGtrZ0FCRnRQWmluN2NpSHlLWTh1ZmZJYXFnJTJGdXJkU3ZPV2JOS2lBV092b2FZJTJGcG1DOXkxTTJ0JTJGSnJwc0N0MDUzWk1vbnI0amlIJTJGVWkxM1JCR0ZOWGQzRVdtVEo4ajlIaUZoeTN5NGE0Mlh3UUR0d3olMkJ1WHZOQkRXZmpDekQ4VjdrZ1ZaVFQ4SjhqRFg4UnFpcnp1bnVBTmJYUlpLOWJrenpJc3NUUWFkZFpDenYzV2wlMkZUMllZZko5alJEOVIycHJPZGtUJTJCV3RoaW9nRFcwNkp5Mjd4R29lbm80UjZ4RDc0RmdRbGI0czIzZlBUYUVCMW5SWHJlaVhqQiUyQldsZ2QwQmolMkIzQ3g4ck5ETHZydlFXdUtId2hncklXeG12RGl1ZzdWOGZndGVtbGlSSVZBbVpGN1ZCRmluJTJGRENOUXRPUVUyRkZGaTFqZ2J4RiUyQkFaV2RleFp6aWx1YUEycGZ1b1M1d3JmbDNGJTJCTUVVdlhxRXVkUzdjWEVTVER0OCUyQnJvQXBNVnZQcVIzM1NnbnpNaFV1QXV0emRpYjhaTVBrVVQ1UVhkY0NSd3VNOTE2MHYlMkJBdlhFbDZXZE5HbGR5SVk3dEV4N1RIb2NzaFA5Rm8yWHJBaEM0JTJCeDF0V2ZIMHAlMkJ4UnBFWHJVdFhrUHh4cG45b0FmYWl4dUFqS05vMHpzV1dNWTZkakRQMzdYVkJqcmVBcEQxYjJPc1Q3RWgzSGJlOTBaaWFFNFVHWGtsU3FzQndUVkhnNmh5UTY2d2dVNGYlMkY4V0trJTJCRm5nZiUyRmtVSzNEQiUyRnQ4STFpRSUyQkVITDAxWEdqNHFtQjJlaVpYMDJkTmpESzhMSTQlMkI4MHhDdGxvVXNTQVpVc0w5THFrS3FNZGhndmdMbHJsWW9ybGU3VzZmYUpUZjVPSXVGaXlrRUZ2S1VJNjZiZ1A0ek9rNkM5YzNrZ3k2SkdGJTJCTTVpdCUyQkRWTW13dldYeWtJRUlQSG5KNloxUWZoNjBQM2hnUFQlMkZ5eDVmJTJGYWolMkJaVkxlMlZBMTRMWjFuNm03OFUwSmljaGJqbzFUckp5blh1VVBlcUgxN0lyVllIdWpMVjB5cjhqUVI1M3BXMXhySEo0OVgycEJlS1VhbkhiTGpwN29wYzE1JTJGU29jckZGeVRyZEh2MWg3NXhTdXRpWGVGVmpONXliYkVjbFdEWG5PN3lkWHh3VU1GMUZINWklMkJMUXAyYjJCR3U5RExWMzclMkJZTGtnQlBhWldJQTVNOGRBenNma2hWdXBValFKNyUyQlp5emI1Q1VGR1F4a2F4MUdqVE5YREpwMHNWejNOYWNKQ3UlMkZhUkZDODF3b200NDQ3MlZEWiZYLUFtei1TaWduYXR1cmU9NzNiZTBjMTg0NWY1MjAxNDUxMTA3NWMwZTRlYjkyNzdkNGUyY2E5ZjAxNTlhZDgyMmEyYjJiYTQ0ZjYxMDAzOSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmVmVyc2lvbj0x
+
+set AWS_BEARER_TOKEN_BEDROCK=bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFTSUFUTFdGSTdON1VOT1IyWUM3JTJGMjAyNjA5MTglMkZ1cy1lYXN0LTElMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjA5MThUMTcxOTI3WiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNlY3VyaXR5LVRva2VuPUlRb0piM0pwWjJsdVgyVmpFSUwlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkZ3RWFDWFZ6TFdWaGMzUXRNU0pITUVVQ0lRRFVGUGxMdW8lMkJrOWd3TGlkbzdzVmtuWXFnaktjZ0JRenRlb1dJSFh5MmtKd0lnYzFjeFdSR2pHZ083SnFqd3dVQnRkVXNDeVpJTWV3V2o2RlhlSW1QSEgyd3FxUU1JU2hBQUdnd3lNekV5TmpneU1UazNOelVpREtRMEFPeHF5ZG9tN2dqSlFDcUdBOHNuY3ppTGtrZ0FCRnRQWmluN2NpSHlLWTh1ZmZJYXFnJTJGdXJkU3ZPV2JOS2lBV092b2FZJTJGcG1DOXkxTTJ0JTJGSnJwc0N0MDUzWk1vbnI0amlIJTJGVWkxM1JCR0ZOWGQzRVdtVEo4ajlIaUZoeTN5NGE0Mlh3UUR0d3olMkJ1WHZOQkRXZmpDekQ4VjdrZ1ZaVFQ4SjhqRFg4UnFpcnp1bnVBTmJYUlpLOWJrenpJc3NUUWFkZFpDenYzV2wlMkZUMllZZko5alJEOVIycHJPZGtUJTJCV3RoaW9nRFcwNkp5Mjd4R29lbm80UjZ4RDc0RmdRbGI0czIzZlBUYUVCMW5SWHJlaVhqQiUyQldsZ2QwQmolMkIzQ3g4ck5ETHZydlFXdUtId2hncklXeG12RGl1ZzdWOGZndGVtbGlSSVZBbVpGN1ZCRmluJTJGRENOUXRPUVUyRkZGaTFqZ2J4RiUyQkFaV2RleFp6aWx1YUEycGZ1b1M1d3JmbDNGJTJCTUVVdlhxRXVkUzdjWEVTVER0OCUyQnJvQXBNVnZQcVIzM1NnbnpNaFV1QXV0emRpYjhaTVBrVVQ1UVhkY0NSd3VNOTE2MHYlMkJBdlhFbDZXZE5HbGR5SVk3dEV4N1RIb2NzaFA5Rm8yWHJBaEM0JTJCeDF0V2ZIMHAlMkJ4UnBFWHJVdFhrUHh4cG45b0FmYWl4dUFqS05vMHpzV1dNWTZkakRQMzdYVkJqcmVBcEQxYjJPc1Q3RWgzSGJlOTBaaWFFNFVHWGtsU3FzQndUVkhnNmh5UTY2d2dVNGYlMkY4V0trJTJCRm5nZiUyRmtVSzNEQiUyRnQ4STFpRSUyQkVITDAxWEdqNHFtQjJlaVpYMDJkTmpESzhMSTQlMkI4MHhDdGxvVXNTQVpVc0w5THFrS3FNZGhndmdMbHJsWW9ybGU3VzZmYUpUZjVPSXVGaXlrRUZ2S1VJNjZiZ1A0ek9rNkM5YzNrZ3k2SkdGJTJCTTVpdCUyQkRWTW13dldYeWtJRUlQSG5KNloxUWZoNjBQM2hnUFQlMkZ5eDVmJTJGYWolMkJaVkxlMlZBMTRMWjFuNm03OFUwSmljaGJqbzFUckp5blh1VVBlcUgxN0lyVllIdWpMVjB5cjhqUVI1M3BXMXhySEo0OVgycEJlS1VhbkhiTGpwN29wYzE1JTJGU29jckZGeVRyZEh2MWg3NXhTdXRpWGVGVmpONXliYkVjbFdEWG5PN3lkWHh3VU1GMUZINWklMkJMUXAyYjJCR3U5RExWMzclMkJZTGtnQlBhWldJQTVNOGRBenNma2hWdXBValFKNyUyQlp5emI1Q1VGR1F4a2F4MUdqVE5YREpwMHNWejNOYWNKQ3UlMkZhUkZDODF3b200NDQ3MlZEWiZYLUFtei1TaWduYXR1cmU9NzNiZTBjMTg0NWY1MjAxNDUxMTA3NWMwZTRlYjkyNzdkNGUyY2E5ZjAxNTlhZDgyMmEyYjJiYTQ0ZjYxMDAzOSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmVmVyc2lvbj0x
+
+
+
+https://www.lenovo.com/in/en/p/accessories-and-software/monitors/home/67bfgac6in?orgRef=https%253A%252F%252Fwww.google.com%252F&cid=in:sem:9as30f&gad_source=1&gad_campaignid=22379560722&gbraid=0AAAAADP-YoNFOVRZP6UrYPxiUndWytiD5&gclid=Cj0KCQjw5bjVBhCiARIsAJzMVnQEUuq-Y8-QOZ7sHTyA2xJtQzVD4YCNWCO8-Ff3SIR08r8VmRQkXOcaApXyEALw_wcB#tech_specs
+
+
+
+
+
+git clone https://github.com/CloudDevOpsHub/3tierapplicationdeplyDevSecOps.git
+
+
+install jenkins
+https://www.jenkins.io/doc/book/installing/linux/
+
+sudo apt update
+sudo apt install fontconfig openjdk-21-jre
+java -version
+
+
+
+sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
+  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+  
+#Downloaded file ko is naam/location par save karo.  
+  
+echo "deb  #deb he
+
+ [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \    #Jenkins repository se aane wale packages ko verify karne ke liye ye specific GPG key use karo.
+ #GPG key = package ki authenticity verify karne ka mechanism
+  https://pkg.jenkins.io/debian-stable    #jenkins official repo
+  binary/ # Ye repository ke package architecture/type ko indicate karta hai.
+ | sudo tee \   #tee input ko file mein write karta hai.
+	            #tee normally file mein write karne ke saath output screen par bhi print karega
+  /etc/apt/sources.list.d/jenkins.list 
+  > /dev/null    #Hum screen output nahi chahte Jo data usmein bhejo, discard ho jata hai.
+  
+  
+              INTERNET
+                 │
+                 │
+       Jenkins GPG Key
+                 │
+                 ▼
+ /etc/apt/keyrings/jenkins-keyring.asc
+                 │
+                 │
+                 │ signed-by
+                 ▼
+      Jenkins Repository
+                 │
+                 ▼
+ /etc/apt/sources.list.d/jenkins.list
+                 │
+                 │
+                 ▼
+          sudo apt update
+                 │
+                 ▼
+       APT Package Index
+                 │
+                 ▼
+      sudo apt install jenkins
+                 │
+                 ▼
+             JENKINS
+  
+sudo apt update
+sudo apt install jenkins
+
+
+docker login -u kotiyalshrishti
+sS@123456
+
+
+
+creater sonar cube token
+squ_fbbd664a8bfb46421eae0de2f6b691ae31995086
+
+
+
+
+
+
+
+
+
+docker run -d --name sonar -p 9000:9000 sonarqube:lts-community
+
+
+
+http://13.232.6.127:8080/sonarqube-webhook
+
+
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| devops_exam        |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> use devops_exam
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> show tables
+    -> ;
++-----------------------+
+| Tables_in_devops_exam |
++-----------------------+
+| results               |
++-----------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> select * from results
+    -> ;
++----+----------+--------+---------------------------+-------+---------------------+
+| id | username | gender | email                     | score | created_at          |
++----+----------+--------+---------------------------+-------+---------------------+
+|  1 | shashwat | Male   | kotiyalshrishti@gmail.com |    15 | 2026-09-19 14:30:48 |
+|  2 | asda     | Female | sdasfdsaf@gmail.com       |     3 | 2026-09-19 14:35:04 |
++----+----------+--------+---------------------------+-------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> exit
+Bye
+root@ip-172-31-45-28:~# 
+root@ip-172-31-45-28:~# 
+root@ip-172-31-45-28:~# docker pull nginx:latest
+latest: Pulling from library/nginx
+46243d3234ed: Pull complete 
+
+pipeline {
+    agent any
+
+    environment {
+        DOCKER_IMAGE = "kotiyalshrishti/devopsexamapp:latest"
+        SCANNER_HOME = tool 'sonar-scanner'
+    }
+
+    stages {
+
+        stage('Git Checkout') {
+            steps {
+                echo "📦 Checking out source code..."
+                git(
+                    url: 'https://github.com/Ayushmansen500/devops-exam-app.git',             
+                    branch: 'master'
+                )
+            }
+        }
+
+        stage('File System Scan') {
+            steps {
+                echo "🔍 Running Trivy File System Scan..."
+                sh "trivy fs --security-checks vuln,config --format table -o trivy-fs-report.html ."
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo "🧠 Running SonarQube Code Analysis..."
+                withSonarQubeEnv('sonar') {
+                    sh """
+                    ${SCANNER_HOME}/bin/sonar-scanner \
+                    -Dsonar.projectName=devops-exam-app \
+                    -Dsonar.projectKey=devops-exam-app \
+                    -Dsonar.sources=. \
+                    -Dsonar.language=py \
+                    -Dsonar.python.version=3 \
+                    -Dsonar.host.url=http://localhost:9000
+                    """
+                }
+            }
+        }
+
+        stage('Verify Docker Compose') {
+            steps {
+                echo "🧩 Checking Docker Compose installation..."
+                sh '''
+                docker compose version || { echo "❌ Docker Compose not available"; exit 1; }
+                '''
+            }
+        }
+
+        stage('Build and Push Docker Image') {
+            steps {
+                dir('backend') {
+                    script {
+                        echo "🐳 Building and pushing Docker image..."
+                        
+                        withDockerRegistry(credentialsId: 'docker') {
+                            sh "docker build -t ${DOCKER_IMAGE} ."
+                            sh "docker push ${DOCKER_IMAGE}"
+                        }
+                    }
+                }
+            }
+        }
+
+        // ---------------- NEW TRIVY IMAGE SCAN ----------------
+        stage('Trivy Image Scan') {
+            steps {
+                sh "trivy image --security-checks vuln,config --format table -o trivy-image-report.html ${DOCKER_IMAGE}"
+            }
+        }
+
+        stage('Deploy with Docker Compose') {
+            steps {
+                echo "🚀 Deploying application using Docker Compose..."
+                sh '''
+                docker compose down --remove-orphans || true
+                docker compose up -d --build
+
+                echo "⏳ Waiting for MySQL to initialize..."
+                timeout 120s bash -c '
+                    while ! docker compose exec -T mysql mysqladmin ping -uroot -prootpass --silent; do
+                        sleep 5
+                        docker compose logs mysql --tail=5 || true
+                    done
+                '
+                sleep 10
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                echo "✅ Verifying deployment..."
+                sh '''
+                echo "=== Container Status ==="
+                docker compose ps -a
+
+                echo "=== Testing Flask Endpoint ==="
+                curl -I http://localhost:5000 || true
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '🎉 Deployment successful!'
+            sh 'docker compose ps'
+            archiveArtifacts artifacts: 'trivy-fs-report.html', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'trivy-image-report.html', allowEmptyArchive: true
+        }
+        failure {
+            echo '❌ Pipeline failed. Check logs above.'
+            sh '''
+            echo "=== Error Investigation ==="
+            docker compose logs --tail=50 || true
+            '''
+        }
+        always {
+            echo "📋 Collecting final logs..."
+            sh '''
+            echo "=== Final Logs ==="
+            docker compose logs --tail=20 || true
+            '''
+            archiveArtifacts artifacts: 'trivy-fs-report.html', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'trivy-image-report.html', allowEmptyArchive: true
+        }
+    }
+}
+
+kotiyalshrishti/devopsexamapp:latest
+
+
+
+install latest :
+docker pull ghcr.io/zaproxy/zaproxy:stable
+docker images | grep zaproxy
+
+
+docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:5000
+
+
+bedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29tLz9BY3Rpb249Q2FsbFdpdGhCZWFyZXJUb2tlbiZYLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFTSUFUTFdGSTdONzdNVDNDRFdQJTJGMjAyNjA5MTglMkZ1cy1lYXN0LTElMkZiZWRyb2NrJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjA5MThUMTcyMzMxWiZYLUFtei1FeHBpcmVzPTQzMjAwJlgtQW16LVNlY3VyaXR5LVRva2VuPUlRb0piM0pwWjJsdVgyVmpFSUwlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkYlMkZ3RWFDWFZ6TFdWaGMzUXRNU0pJTUVZQ0lRREhJVFlNQWI2dWhXUVpsSUdtdjVFQ1Z1dFhnJTJGVU1MNlBWM3F1ZzhRUWRhd0loQUtHTG9aQ0lmUnNkY1Q3SzVsZVNZRERMZmR4MFVVRUk0M1V3V3JDUVJHRm9LcWtEQ0VzUUFCb01Nak14TWpZNE1qRTVOemMxSWd3YXdNdWNiaE14TFRsSHRORXFoZ1B4d3lIRUNtQXolMkJRNGd6cGdwVVMydWRsZTROVER4JTJCOW8lMkJiQTMzejl5RjZOdGpkTkEzJTJGJTJCNjBuWDQzbTVOd0MlMkYlMkJCMFJpWEVoTWZ2YVpXYWtPd3FRbDBiSDMwJTJCWXZFcFg2ekdYMmFWTERJa1JCVGlrRHhhS0ZWaFgzcUslMkJGblFNVVhuMnJ6bkFDdzBlYjglMkZuSUZpSlhESXZRWTBJSnZyJTJCNEdENkpSWEUlMkZnQ05uQk9vb3RQVWpKd1FUJTJGWnZCVGFuSFdDZEE4Nlh2ZnZnTnZSQkQyNVkwaHo3clI4TUVOTmxXWkFGU2kzaFZFakJZNXU3TG1nMkRESktzRFE1V3FKekVHTDBMZU5GclUxcURsbTdhdDFLOTNuZUNzdnVzSnRjbHRGSUNhdSUyRk5GdjlnaXlVQTNYTktlQmRYQUpRWmNjVXJRSUROaW5OMlFtRFVDcGk3ZlI1RmNiZmEyeUk2S1FzWSUyQiUyQlAyU2pTQm16eHVOTlpjTENaY2N4YlJsdEZOa0g5QW5Pc0oxNldPcFpvMXNoRnNoWmNrV3h1eVcyUjBMbyUyRmxCZzJOUXpvbmpndDdTRiUyRjF4R1JVcTBJM3FONGROZzk2TjZ2RHhibGYlMkY3a0VMM3JZV1glMkJTOHJESSUyRmlWVzdxN09BNTM1Q1JBU0ZGMU5BZUQ5OHpyeHNjMkRLcnpGeERJQW5MeVF0aGIwd3o5JTJCMTFRWTYzUUo5Vjl0ZWNTeGJIT1B0QkV6dDgxUVI3SkRPJTJCdkZpOTg4cVJXWTdrRXhHZloxcTl5V29UJTJCZG93WnQ4bFBSTllyaVFSanRMTkJ2SXElMkZYUVRUUFJ0YVhGTHptamREbmxCOTFPSFVqRGFWQ3pCckd4NE5BTkI0U0U5RDhDbG9OUjR5U3BVJTJCVDliUlJCV0pzQzJuaWJGSUpHQTNOcEdmU2xqR2lYZVBUVlFwOG1EenA3N2NwbmNTb0gyMzc3U1glMkYlMkJOZkZ4UXZEb3JLRGJNaWVMS1NSbDl5SGFTV0Z1V3QzNSUyQmt1R1BoTXhxSkdOQ0djeUFac0R4VmdXb3RiZVFpSEY5JTJGd2RDJTJGa3UwJTJCbGI3QU1nblV6SnlZSkJjYXNKc3NSWTUxJTJGOW5BSHdoTEFDenNzZ0xRd0kxNHZKTzk0akdjSnJNb0REdFRTd24wT2RrbTlhYjRXVTlyMUJFUmpjc3c5akx5VGpHSnpzd3I2UG5FMXd2Snd4SEhaMFJ5aWo0RzdoSHNIZmhLNEY1RXJ5eXpZd21rUm1wNG9aaWVIQU1LemU0ZEowd2pJQndYSkZiTUdnS3gxeG5qY24lMkZMZFBJSGVRQldtZzU1b0xNdTFxRjZjUEF0YUcmWC1BbXotU2lnbmF0dXJlPTE5YTkwNzEyNWYyZWQ4MWE2MTNmOGJiYmNhNWQ4NmE3OWUzMTAxYjYwNjBkYzQwMDJjNWQzNmE4OTM3MmNiYmQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JlZlcnNpb249MQ==
+
+It depends on the interviewer. In one interview, I was asked basic questions mostly similar to Mock interviews or something which Vikas Sir says is interview question in between the class. I got rejected because they needed experience with Azure Portal resources.
+
+micro1
+You can search for this and just appear for interviews.
+Their job role isn't good, they want people to train AI.
+
+
+End user getting HTTP 503 Service Unavailable when trying to access the application. Pods are healthy, the required ports are open. What could be the reason for the same (he was asking from ingress point of view) ?
+
+K8s - Node down, during Node down Disk pressure=true, something about volume=true. What are the things you will check? Can you access a node which is down?
+
+
+
+
+

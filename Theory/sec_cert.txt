@@ -1,0 +1,32 @@
+
+
+cs :qulais
+ubs: tenable
+migitagation:
+
+firewall ,proxy :junipur ,zsclar, 
+
+ip gurdian,incident
+
+cyber security: dubai,germany -path
+-> web and application security 
+	-pentest, 
+->grc
+
+->network layer secuirty --cloud sec -> ms defender,
+grc gov, IAM,
+
+->
+->clustering, cissp,
+physical, ->product
+
+->AZure
+->az-900
+->cke-aws900-cisp
+
+az defender , vpc security, firewall 
+
+cber security, ven, iam expert ,
+ digital identy mana, cyber security,cyber resilency,threat mag
+ azure security expert
+ ->server security

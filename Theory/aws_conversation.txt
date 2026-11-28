@@ -1,0 +1,82 @@
+
+Just telling the number. If you don't know the number, ask ChatGPT what output it generally has and then create a story and give that number.
+If you just say, "I did, did, did," it is such a boring answer. It is so boring. You have to add value and give a metric-based answer. I would say a metric. If you say, "I did this, this," you provide a metric at the end:
+- 20% benefit happened
+- 30% of users were impacted
+- 40% revenue increase
+- 40% time saved
+- Resource utilization increased by 30%
+- I had 7 resources and now I'm able to do the same thing with 4 resources
+Like that. You have to add spice to it. That makes you stand out among the candidates.
+Another thing: your answer should always start with a format. Start format means starting with T at the end. People know Start. I'm talking about Start. Apart from Start there is the T at the end. That is a takeaway or sharing. Whatever you said, I implemented. This is the result I got. That's a Start, R for result.
+At the end you say, "I share the same methodology, the same process, with another team. They are also using it and they are also getting benefit." That's the ice on the plate. I think that is how you make yourself different. That is how you go for big companies. That's all.
+There is not much difference between two candidates. How you answer and how you provide data are important. I'll see you tomorrow then, okay? Have a good night.
+
+
+
+Spend 30min with this 2 APP's  (Still in Development ) + Suggest some GOOD names   we will talk 10-15 min at the end of the session's 
+
+AI Mock interview :- https://resume3-0-mu.vercel.app/  
+
+ Quiz Platform https://clouddevopshub-55days-prep.onrender.com/    
+
+Suggest improvements + bugs in this form :-   https://forms.gle/orjKSLAtk7W4monx7
+
+
+
+
+Narendra's Mock Interview
+Claimed 7 years in IT, from lab assistant to AWS, Linux and Windows admin at Censys Tech Ltd
+Could not explain full EC2 backup with OS (mentioned AMI, VPC peering); answered EBS vs EFS and VPC vs subnet adequately
+Weak on purpose of multiple public subnets, VPC components, MySQL version (said 10.7) and database architecture
+Coached to frame answers as real project experience, e.g. single public subnet for web server, separate DBA
+S3 round: VPC S3 endpoint answer judged wrong/incomplete; knew ACL is access control list but not CLI management
+
+
+
+Next Steps
+(Speaker 1) Keep practicing self-introduction until it conveys 5 years of experience
+(Speaker 3) Run HR, behavioral and managerial practice rounds in breakout room
+(Utkash) Conduct 2+ years AWS mock interviews in breakout room as co-host
+
+
+
+
+From there I go to Nandyal for it. This is a good place. Uttarakhand is a really good place. Rishikesh is on the targeted list.
+Nice to meet you. I don't want to take too much time from you. I just wanted to know what motivates you to show interest. I want to switch careers to the cloud side. That's a good one, a good discussion. Actually I would say it is a little challenging but it is good.
+Currently which role are you in? Team lead. Do you work in an IT company? QA automation. Oh nice. Team lead in QA automation. Can you know the company name? Yes, Airspan Networks.
+Which one? Airspan Networks. Okay. Currently which city are you working in? Oh you are in Bangalore. Nice. How is the traffic? I live in Bangalore at HSR BEL. Oh nice, HSR BEL. It was from 2008 to 2012. Nice place.
+Where do you live? Whitefield. This Whitefield, at that time, was not so popular. Now Whitefield is a very hot place, right? Yeah. All the companies, especially SAP, have a big building there, right? Yeah. Earlier also First Tech Park was here only. No, nice.
+Do you get any AWS work there in the QA team? No but I have studied it myself, called and got the desired package. Python. Oh Python. Okay, right? Any other? Python is enough I guess but I'm just curious about any other, Java or anything, because Qwen, you may have to. Mostly I work with Python only but I know C and Java also a little.
+What are the tools you use in Qwen? Many tools. Any example? I'm just curious with respect to cloud actually. Many tools we have used, for performance, for load, and other things. Performance testing and load testing: JMeter we use and other tools are also there. Many tools there.
+Framer we use, pytest or robot framework, mostly like that. For the cloud side, boto3 and all. Terraform, this kind.
+No way, not efficient but I can check the code, Google, and check from their repository. What I want to do is, I just wanted to check: what is your goal? You have a goal in mind, right? Which goal are you looking for?
+Maybe package-wise I am looking at what package they can provide by AWS but I am not seeing it. In the cloud also people are not providing a good package, I think. For 10 years, what is the average package they will provide for 11 years of experience? No, what do they generally provide?
+I am looking into 60, 70 LPA. Okay but my old experience is in another field so I need to fake it or how? Not paying a high package but you have certain things in place in order to claim that. What is your current package, if you don't mind? What are certain things like that? That's what we're going to.
+For the next step you said you want a 60-70 LPA package in a cloud role. Do you know what cloud role you're looking for: solution architect or cloud infra architect? Anything is fine for me. Mostly I'm getting platform only. Platform call is coming for rooms. Others will not provide, I think, that kind of package. Or solution architect is more salesy, right? You provide the architecture. You generally don't implement it. Customer shows you the problem, you provide the architecture but you don't really implement it. If you have implementation experience you can work better, right? These are the two things.
+Shashwat, what I'm going to do is I'm going to send you that calendar, my availability, and book a time with me for 20 to 30 minutes. We will discuss more on this: whatever information I got, what I understood, and I will show you the path. Let me send you right now, I think.
+Generally for 4 to 5 years how much package will they get? It's not about 4 to 5 because I am seeing openings there. Mostly AWS environment only. I was at Hewlett Packard in California and I was working on storage. At that time I was getting 150 gigs, a very good package in Silicon Valley. Then I moved to AWS in a cloud role. It was not internal AWS at the beginning but at a startup. From there slowly I moved to internal AWS. I basically worked for Amazon AWS for 3+ years before I left California.
+For me in the Bay Area the package was like $400K, including my base, bonus, and everything (stocks, etc.). When I was moving to India one of the project managers offered me a package around 90 lakhs.
+My experience is 24+ years. The reason I'm giving you this story is that it is not about the number of years of experience but about the experience itself: how well you do in the interview, plus certification. Certification plays a good role. Even though no one tells you that you have to have certifications, without certifications you don't stand out. The moment you do certifications you come within the 5% of competitors.
+We will go more into it. We need to learn coding also on the cloud side or it is how it is. For that automation you have to do it and you should be able to carry it down to your team, to your scale. Makes sense? I'm asking from an interview perspective, Devlasar. Also I pass by the interview going into them.
+They will give you the architecture and then ask you in-and-out questions:
+- How can I improve that architecture?
+- How can I improve the performance?
+- What is the performance bottleneck you see in the architecture?
+- What is the type of VCP instance you're going to use there?
+- What is the networking fault here?
+- How can I improve that networking, PVC, subnet?
+Like that. They will throw you the architecture. This is one of the interviews though. Not all interviewers will ask you this but in one of the interviews they definitely will throw you an architecture and ask you questions. That way it's not book knowledge and you should be able to answer from your understanding of that architecture, right?
+Let me give you that and then book a time with me so we'll go over it. Let me know if you receive this. Dialer, in WhatsApp, you have sent. WhatsApp. Okay we'll just book a time. We'll have a quick discussion for 10, 15, 20 minutes and I'll write down your path.
+Now LLM and LLM ops, NAI ops, there also look like many things. People are jumping into AI but simply jumping into AI is a vulnerable place. You can't sustain there. Do you realize it? You can't, you just don't survive there. You have to have a cloud background because cloud is the stability for all of these.
+On top of the cloud one of the domains would be AI/ML. That you can do, which I did as well. When I was at Amazon I was a cloud infra architect and at the same time I was doing ML work. You cannot just rely simply on AI. There are a lot of good guys out there who really rely on an AI role. They know how to code and they know how to play with ML models day and night, do training, prepare data, and all of these.
+Believe me their job is still vulnerable today. ChatGPT is doing well, tomorrow Claude is next, after that Croc is next, and after tomorrow Alibaba is next. Everyone is competing so much that your model can go to waste in a couple of days or weeks. Yeah correct, right?
+But this infrastructure side, we don't have this thing and this is also the same because you are not inside the product, right? If you are really inside the ChatGPT product then probably you can move to Claude because Claude is hiring internally. They will pick you up but if you are just writing prompts and doing your job, it's a vulnerable place to be. Correct.
+We will go through that but this problem is also there on the infra side and on the AWS side. Data center: you are not going to build a data center. It's a total waste of money, total waste of money, because technology is changing every day. You are working day and night to maintain the data center hardware itself for your business. It will be a nightmare.
+I would rather go and click, click, click, create infrastructure, test it out, and destroy it. That's why so many startups are coming up, right? Because of the cloud, nothing else, not because of the good economy. Because of the cloud the startups are coming up because they are able to test out their product within a day and destroy it. For a data center if you want to build it, it's going to take 6 to 8 months. You don't even know if the product will work or not, right?
+Those are the things. We will discuss all of these, okay? I'm 4 minutes late for the next call. We will talk to you, okay? All right nice talking to you. Okay.
+
+
+
+
+
