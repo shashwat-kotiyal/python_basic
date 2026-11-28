@@ -304,3 +304,67 @@ K8s - Node down, during Node down Disk pressure=true, something about volume=tru
 
 
 
+============================
+
+
+sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
+  https://pkg.jenkins.io/debian/jenkins.io-2026.key
+echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
+  https://pkg.jenkins.io/debian binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+sudo apt update
+sudo apt install jenkins
+
+
+javac helloworld.java
+
+java helloworld
+
+mansoorie91@jenkinsvm:~$ sudo add-apt-repository universe
+
+mansoorie91@jenkinsvm:~$ sudo apt update
+
+mansoorie91@jenkinsvm:~$ sudo apt install openjdk-25-jdk
+
+mansoorie91@jenkinsvm:~$ sudo update-alternatives --config java
+
+sudo apt install openjdk-25-jdk
+
+https://crontab.guru/#0_8_*_*_1-5
+
+
+pipeline{
+	agent any
+	stages{
+		stage('Build'){
+			steps{
+				echo "hello,"
+			}
+		}
+		stage('deploy'){
+		steps{
+			echo 'java -jar port 9090!'
+			}
+		}
+	}
+}
+
+
+======================================
+
+C:\RK\Soft>java -jar jenkins.war --httpPort=8082
+
+Running with Java 17 from C:\Program Files\Eclipse Adoptium\jdk-17.0.16.8-hotspot, which is older than the minimum required version (Java 21).
+
+Supported Java versions are: [21, 25]
+
+See https://jenkins.io/redirect/java-support/ for more information.
+
+C:\RK\Soft>
+
+
+java -jar jenkins.war --httpPort=8082
+
+
+
+http://localhost:8082/
