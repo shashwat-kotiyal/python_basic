@@ -23,7 +23,7 @@ def run(playwright: Playwright) -> None:
     page.get_by_role("heading", name="PIM").click()
     expect(page.locator("#app")).to_match_aria_snapshot("- heading \"Employee Information\" [level=5]\n- button \"\"\n- separator\n- text: Employee Name\n- textbox \"Type for hints...\"\n- text: Employee Id\n- textbox\n- text: Employment Status -- Select --  Include Current Employees Only  Supervisor Name\n- textbox \"Type for hints...\"\n- text: Job Title -- Select --  Sub Unit -- Select -- \n- separator\n- button \"Reset\"\n- button \"Search\"")
     page.close()
-
+    page.get_by_role()
     # ---------------------
     context.close()
     browser.close()

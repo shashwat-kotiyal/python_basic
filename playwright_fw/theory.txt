@@ -103,6 +103,9 @@ what is Trace Viewer? How?
     records traces of your execute tests
     can replay and inspect visually every action your test performed
     visual debugging tool
+Suppose aapka automation test 50 steps execute karta hai aur 37th step par fail ho jata hai.
+Normally aapko logs dekhne padenge, screenshots check karne padenge aur failure ka reason identify karna padega.
+But Playwright Trace Viewer mein aap poore test execution ko visually inspect kar sakte ho   
 
     --tracing pytest --tracing on
     traces 
