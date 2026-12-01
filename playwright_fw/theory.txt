@@ -72,6 +72,10 @@ testpaths = tests --slowmo==200
 
 
 Que: HOW TO RECORD in playwright?
+1. Playwright browser open karega.
+2. Aap browser mein actions perform karoge.
+3. Playwright Inspector window open hogi.
+4. Inspector automatically code generate karega.
 
  playwright codegen https://www.google.com
  demosite: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
