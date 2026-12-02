@@ -1,0 +1,21 @@
+install git
+install vscode
+install uv
+
+winget source update
+winget search gradle
+
+winget install --id astral-sh.uv -e
+
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+winget install nvm-windows
+
+winget install -e --id EclipseAdoptium.Temurin.25.JDK
+winget install -e --id EclipseAdoptium.Temurin.21.JRE
+
+winget install -e --id Apache.Maven
+winget install -e --id Gradle.Gradle
+
+
+npm install -g omniroute
